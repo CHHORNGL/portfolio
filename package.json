@@ -8,15 +8,18 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "qa:browser": "node scripts/qa-portfolio.mjs"
+    "qa:browser": "node scripts/qa-portfolio.mjs",
+    "qa:stage-a": "node scripts/qa-stage-a.mjs",
+    "qa:stage-b": "node scripts/qa-stage-b.mjs",
+    "qa:stage-c": "node scripts/qa-stage-c.mjs",
+    "performance:measure": "node scripts/measure-performance.mjs",
+    "performance:social-preview": "node scripts/render-social-preview.mjs"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "framer-motion": "^13.4.4",
     "lucide-react": "^1.48.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwind-merge": "^3.7.0"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

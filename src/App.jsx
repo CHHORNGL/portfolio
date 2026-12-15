@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
@@ -13,13 +13,43 @@ import Footer from './components/Footer';
 import InteractiveBackground from './components/InteractiveBackground';
 import { playUiTone } from './utils/uiSound';
 
+const PortfolioBody = memo(function PortfolioBody() {
+  return (
+    <main id="main-content" className="app-content relative z-10">
+      <Hero />
+      <Projects />
+      <About />
+      <Skills />
+      <GitHubContributionHeatmap />
+      <Education />
+      <CurrentlyExploring />
+      <Contact />
+    </main>
+  );
+});
+
+const MemoizedBackground = memo(InteractiveBackground);
+const MemoizedFooter = memo(Footer);
+
+function getSavedPreference(key, expectedValue) {
+  try {
+    return window.localStorage.getItem(key) === expectedValue;
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
-  const [isLightTheme, setIsLightTheme] = useState(() => window.localStorage.getItem('portfolio-theme') === 'light');
-  const [soundEnabled, setSoundEnabled] = useState(() => window.localStorage.getItem('portfolio-sound') === 'on');
+  const [isLightTheme, setIsLightTheme] = useState(() => getSavedPreference('portfolio-theme', 'light'));
+  const [soundEnabled, setSoundEnabled] = useState(() => getSavedPreference('portfolio-sound', 'on'));
 
   useEffect(() => {
     document.documentElement.classList.toggle('light-theme', isLightTheme);
-    window.localStorage.setItem('portfolio-theme', isLightTheme ? 'light' : 'dark');
+    try {
+      window.localStorage.setItem('portfolio-theme', isLightTheme ? 'light' : 'dark');
+    } catch {
+      // The theme remains usable when browser storage is unavailable.
+    }
   }, [isLightTheme]);
 
   const playSound = () => {
@@ -44,25 +74,18 @@ export default function App() {
         onSoundToggle={() => {
           const next = !soundEnabled;
           setSoundEnabled(next);
-          window.localStorage.setItem('portfolio-sound', next ? 'on' : 'off');
+          try {
+            window.localStorage.setItem('portfolio-sound', next ? 'on' : 'off');
+          } catch {
+            // Sound remains available for this session when storage is unavailable.
+          }
           if (next) playUiTone();
         }}
         onUiSound={playSound}
       />
-      <InteractiveBackground />
-
-      <main id="main-content" className="app-content relative z-10">
-        <Hero onUiSound={playSound} />
-        <Projects />
-        <About />
-        <Skills />
-        <GitHubContributionHeatmap />
-        <Education />
-        <CurrentlyExploring />
-        <Contact />
-      </main>
-
-      <div className="relative z-10"><Footer /></div>
+      <MemoizedBackground />
+      <PortfolioBody />
+      <div className="relative z-10"><MemoizedFooter /></div>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 
-const particleCount = 44;
-
 export default function InteractiveBackground() {
   const canvasRef = useRef(null);
   const atmosphereRef = useRef(null);
@@ -15,8 +13,11 @@ export default function InteractiveBackground() {
     const pointer = { x: -1000, y: -1000 };
     let particles = [];
     let frameId;
+    let lastFrame = 0;
     let width = 0;
     let height = 0;
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    const frameInterval = mobile ? 1000 / 30 : 1000 / 45;
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -27,6 +28,7 @@ export default function InteractiveBackground() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const particleCount = mobile ? 20 : 38;
       particles = Array.from({ length: particleCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -36,7 +38,12 @@ export default function InteractiveBackground() {
       }));
     };
 
-    const draw = () => {
+    const draw = (timestamp = 0) => {
+      if (!reducedMotion && timestamp - lastFrame < frameInterval) {
+        frameId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = timestamp;
       context.clearRect(0, 0, width, height);
       particles.forEach((particle, index) => {
         const dx = pointer.x - particle.x;
@@ -70,7 +77,7 @@ export default function InteractiveBackground() {
           }
         }
       });
-      if (!reducedMotion) frameId = window.requestAnimationFrame(draw);
+      if (!reducedMotion && !document.hidden) frameId = window.requestAnimationFrame(draw);
     };
 
     const onPointerMove = (event) => {
@@ -83,15 +90,21 @@ export default function InteractiveBackground() {
       resize();
       if (reducedMotion) draw();
     };
+    const onVisibilityChange = () => {
+      if (document.hidden) window.cancelAnimationFrame(frameId);
+      else if (!reducedMotion) frameId = window.requestAnimationFrame(draw);
+    };
 
     resize();
     draw();
     window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 

@@ -1,0 +1,85 @@
+{
+  "baseUrl": "http://127.0.0.1:4174/",
+  "checks": [
+    {
+      "name": "page metadata and Person JSON-LD are complete",
+      "passed": true,
+      "detail": "{\"title\":\"Chea Cheavchhorng (CHHORNG) | Software Developer\",\"description\":\"Chea Cheavchhorng (CHHORNG) is a Year 4 Information Technology student at Norton University in Phnom Penh, Cambodia, building software, web, mobile, and backend projects.\",\"ogTitle\":\"Chea Cheavchhorng (CHHORNG) | Software Developer\",\"ogImage\":\"/og-portfolio.png\",\"twitterCard\":\"summary_large_image\",\"person\":{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Chea Cheavchhorng\",\"alternateName\":\"CHHORNG\",\"description\":\"Year 4 Information Technology student at Norton University in Phnom Penh, Cambodia, building software, web, mobile, and backend projects.\",\"jobTitle\":\"Software Developer\",\"affiliation\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"Norton University\"},\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Phnom Penh\",\"addressCountry\":\"KH\"},\"email\":\"cheacheavchhorng@gmail.com\",\"sameAs\":[\"https://github.com/CHHORNGL\",\"https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/\",\"https://web.facebook.com/CHEAV.CHHORNG/\"]},\"localFonts\":{\"inter\":true,\"display\":true,\"mono\":true},\"images\":[{\"src\":\"http://127.0.0.1:4174/assets/hero-developer-900-DjqgCFo4.webp\",\"alt\":\"Original comic-style illustration of CHHORNG working at a laptop in an electric blue hoodie\",\"loading\":\"auto\",\"width\":650},{\"src\":\"http://127.0.0.1:4174/assets/profile-7oBmgDnq.webp\",\"alt\":\"Professional portrait of Chea Cheavchhorng\",\"loading\":\"lazy\",\"width\":1024}]}"
+    },
+    {
+      "name": "approved fonts load locally with no Google Fonts request",
+      "passed": true,
+      "detail": "{\"inter\":true,\"display\":true,\"mono\":true}"
+    },
+    {
+      "name": "responsive WebP hero renders with a descriptive alt",
+      "passed": true,
+      "detail": "[{\"src\":\"http://127.0.0.1:4174/assets/hero-developer-900-DjqgCFo4.webp\",\"alt\":\"Original comic-style illustration of CHHORNG working at a laptop in an electric blue hoodie\",\"loading\":\"auto\",\"width\":650},{\"src\":\"http://127.0.0.1:4174/assets/profile-7oBmgDnq.webp\",\"alt\":\"Professional portrait of Chea Cheavchhorng\",\"loading\":\"lazy\",\"width\":1024}]"
+    },
+    {
+      "name": "below-fold portrait uses native lazy loading",
+      "passed": true,
+      "detail": "[{\"src\":\"http://127.0.0.1:4174/assets/hero-developer-900-DjqgCFo4.webp\",\"alt\":\"Original comic-style illustration of CHHORNG working at a laptop in an electric blue hoodie\",\"loading\":\"auto\",\"width\":650},{\"src\":\"http://127.0.0.1:4174/assets/profile-7oBmgDnq.webp\",\"alt\":\"Professional portrait of Chea Cheavchhorng\",\"loading\":\"lazy\",\"width\":1024}]"
+    },
+    {
+      "name": "Open Graph share image is served",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GitHub grid loads only near view and caches normalized live data",
+      "passed": true,
+      "detail": "{\"cache\":{\"savedAt\":1797347557848,\"contributions\":[{\"date\":\"2026-01-01\",\"count\":1,\"level\":1},{\"date\":\"2026-01-02\",\"count\":2,\"level\":2}]},\"externalRequests\":[\"https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last\"]}"
+    },
+    {
+      "name": "fresh GitHub cache prevents a repeat API request",
+      "passed": true,
+      "detail": "[\"https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last\"]"
+    },
+    {
+      "name": "new-tab links use HTTPS and protect the opener",
+      "passed": true,
+      "detail": "[{\"href\":\"https://github.com/CHHORNGL\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/CHHORNGL/shoes_project\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/Seavik2142/mis\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/CHHORNGL\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/CHHORNGL\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://web.facebook.com/CHEAV.CHHORNG/\",\"rel\":\"noopener noreferrer\"}]"
+    },
+    {
+      "name": "Vercel security headers and CSP include required restrictions",
+      "passed": true,
+      "detail": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self'; style-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://github-contributions-api.jogruber.de; upgrade-insecure-requests"
+    },
+    {
+      "name": "self-hosted fonts receive long-lived immutable caching",
+      "passed": true,
+      "detail": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": "robots allows public portfolio crawling",
+      "passed": true,
+      "detail": "User-agent: *\nAllow: /"
+    },
+    {
+      "name": "CSP permits the local app without blocking required assets",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "production-domain config injects canonical and absolute social URLs and sitemap",
+      "passed": true,
+      "detail": "<head>\n    <link rel=\"canonical\" href=\"https://portfolio.example.test/\" /></head><meta property=\"og:image\" content=\"https://portfolio.example.test/og-portfolio.png\"><meta name=\"twitter:image\" content=\"https://portfolio.example.test/og-portfolio.png\">"
+    }
+  ],
+  "externalRequests": [
+    "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last"
+  ],
+  "errors": [],
+  "screenshots": [
+    "stage-c-dark-desktop.png",
+    "stage-c-light-desktop.png",
+    "stage-c-light-mobile.png",
+    "stage-c-dark-mobile.png"
+  ],
+  "summary": {
+    "passed": 13,
+    "failed": 0,
+    "runtimeErrors": 0
+  }
+}

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Code2, FolderKanban, GraduationCap, House, Menu, Moon, Sun, UserRound, Volume2, VolumeX, X } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 
@@ -14,18 +15,22 @@ function NavItems({ activeSection, onUiSound, compact = false, onNavigate = () =
   return navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = activeSection === href.slice(1);
     return (
-      <a
+      <motion.a
         key={name}
         href={href}
         aria-label={compact ? name : undefined}
         aria-current={isActive ? 'location' : undefined}
         onClick={() => { onUiSound(); onNavigate(); }}
         className={`nav-item${isActive ? ' is-active' : ''}${compact ? ' nav-item-compact' : ''}`}
+        whileHover={{ y: -2, scale: 1.045 }}
+        whileTap={{ scale: 0.94 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 25 }}
       >
+        {isActive && <motion.span className="nav-active-indicator" layoutId={`nav-active-${compact ? 'mobile' : 'desktop'}`} transition={{ type: 'spring', stiffness: 460, damping: 34 }} />}
         <Icon className="nav-icon" aria-hidden="true" />
         {!compact && <span>{name}</span>}
         {compact && <span className="nav-tooltip" aria-hidden="true">{name}</span>}
-      </a>
+      </motion.a>
     );
   });
 }

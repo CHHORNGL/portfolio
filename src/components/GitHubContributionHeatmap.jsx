@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Github } from './BrandIcons';
@@ -27,6 +27,55 @@ const KNOWN_CONTRIBUTIONS = {
   '2025-12-05': { count: 1, level: 1 }
 };
 
+const CACHE_KEY = 'portfolio-github-contributions-v1';
+const CACHE_MAX_AGE = 12 * 60 * 60 * 1000;
+const CACHE_STALE_LIMIT = 7 * 24 * 60 * 60 * 1000;
+const LEVEL_COLORS = [
+  'bg-white/[0.03] border-white/[0.04]',
+  'bg-neutral-800 border-neutral-700',
+  'bg-neutral-600 border-neutral-500',
+  'bg-neutral-300 border-neutral-200',
+  'bg-white border-white'
+];
+
+function normalizeContributions(contributions) {
+  if (!Array.isArray(contributions) || contributions.length === 0 || contributions.length > 400) return null;
+  const days = contributions
+    .filter((day) => day && typeof day.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day.date))
+    .map((day) => ({
+      date: day.date,
+      count: day.count != null && Number.isFinite(Number(day.count)) && Number(day.count) >= 0 ? Number(day.count) : null,
+      level: day.level != null && Number.isFinite(Number(day.level)) ? Math.min(Math.max(Math.trunc(Number(day.level)), 0), 4) : null
+    }));
+  return days.length ? days : null;
+}
+
+function readCachedContributions() {
+  try {
+    const cached = JSON.parse(window.localStorage.getItem(CACHE_KEY) || 'null');
+    const days = normalizeContributions(cached?.contributions);
+    const savedAt = cached?.savedAt;
+    const age = Date.now() - savedAt;
+    if (days && Number.isFinite(savedAt) && age >= 0 && age < CACHE_STALE_LIMIT) {
+      return { days, savedAt, status: age < CACHE_MAX_AGE ? 'live' : 'cached' };
+    }
+  } catch {
+    // Ignore unavailable storage and use the network/local records.
+  }
+  return { days: null, savedAt: 0, status: 'loading' };
+}
+
+const ContributionDay = memo(function ContributionDay({ day, onHover, colorClass }) {
+  return (
+    <div
+      key={day.date}
+      onMouseEnter={() => onHover(day)}
+      onMouseLeave={() => onHover(null)}
+      className={`w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 ${colorClass}`}
+    />
+  );
+});
+
 const formatLocalDate = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -53,45 +102,60 @@ function getFallbackDays() {
 }
 
 export default function GitHubContributionHeatmap() {
-  const [contributionsData, setContributionsData] = useState(null);
-  const [dataStatus, setDataStatus] = useState('loading');
+  const sectionRef = useRef(null);
+  const [initialCache] = useState(readCachedContributions);
+  const [contributionsData, setContributionsData] = useState(initialCache.days);
+  const [dataStatus, setDataStatus] = useState(initialCache.status);
   const [hoveredDay, setHoveredDay] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
+    const cachedDays = initialCache.days;
+    const cachedAt = initialCache.savedAt;
+
+    if (cachedDays && Date.now() - cachedAt < CACHE_MAX_AGE) return () => controller.abort();
 
     async function fetchLiveContributions() {
       try {
         const response = await fetch(
           'https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last',
-          { signal: controller.signal }
+          { signal: controller.signal, cache: 'default', credentials: 'omit', referrerPolicy: 'no-referrer' }
         );
         if (!response.ok) throw new Error('Contribution request failed');
 
         const json = await response.json();
-        if (!Array.isArray(json?.contributions) || json.contributions.length === 0) {
-          throw new Error('Contribution response was empty');
+        const days = normalizeContributions(json?.contributions);
+        if (!days) throw new Error('Contribution response was invalid');
+
+        try {
+          window.localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), contributions: days }));
+        } catch {
+          // Storage may be disabled or full; the live response can still render.
         }
-
-        const days = json.contributions
-          .filter((day) => day && typeof day.date === 'string')
-          .map((day) => ({
-            date: day.date,
-            count: day.count != null && Number.isFinite(Number(day.count)) ? Number(day.count) : null,
-            level: day.level != null && Number.isFinite(Number(day.level)) ? Number(day.level) : null
-          }));
-
-        if (days.length === 0) throw new Error('Contribution response was invalid');
         setContributionsData(days);
         setDataStatus('live');
       } catch (error) {
-        if (error.name !== 'AbortError') setDataStatus('fallback');
+        if (error.name !== 'AbortError' && !cachedDays) setDataStatus('fallback');
       }
     }
 
-    fetchLiveContributions();
-    return () => controller.abort();
-  }, []);
+    let observer;
+    if ('IntersectionObserver' in window && sectionRef.current) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          fetchLiveContributions();
+        }
+      }, { rootMargin: '700px 0px' });
+      observer.observe(sectionRef.current);
+    } else {
+      fetchLiveContributions();
+    }
+    return () => {
+      controller.abort();
+      observer?.disconnect();
+    };
+  }, [initialCache]);
 
   const days = useMemo(
     () => contributionsData || (dataStatus === 'fallback' ? getFallbackDays() : []),
@@ -110,23 +174,18 @@ export default function GitHubContributionHeatmap() {
     [days]
   );
 
-  const levelColors = [
-    'bg-white/[0.03] border-white/[0.04]',
-    'bg-neutral-800 border-neutral-700',
-    'bg-neutral-600 border-neutral-500',
-    'bg-neutral-300 border-neutral-200',
-    'bg-white border-white'
-  ];
   const isFallback = dataStatus === 'fallback';
-  const statusLabel = dataStatus === 'live' ? 'LIVE API DATA' : isFallback ? 'PARTIAL FALLBACK' : 'LOADING';
+  const statusLabel = dataStatus === 'live' ? 'LIVE DATA' : dataStatus === 'cached' ? 'CACHED DATA' : isFallback ? 'PARTIAL FALLBACK' : 'LOADING';
   const summary = dataStatus === 'live'
     ? `${totalCount} GitHub contributions in the returned period. Live API data.`
+    : dataStatus === 'cached'
+      ? `${totalCount} GitHub contributions in the returned period. Showing recently cached data.`
     : isFallback
       ? `${totalCount} contributions in the locally retained records shown. Other dates are unknown, not zero.`
       : 'Loading GitHub contribution data.';
 
   return (
-    <section className="content-section github-section">
+    <section ref={sectionRef} className="content-section github-section">
       <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -176,14 +235,14 @@ export default function GitHubContributionHeatmap() {
                       const level = day.level == null ? null : Math.min(Math.max(day.level, 0), 4);
                       const colorClass = level == null
                         ? 'bg-white/[0.01] border-dashed border-white/[0.08]'
-                        : levelColors[level];
+                        : LEVEL_COLORS[level];
 
                       return (
-                        <div
+                        <ContributionDay
                           key={day.date}
-                          onMouseEnter={() => setHoveredDay(day)}
-                          onMouseLeave={() => setHoveredDay(null)}
-                          className={`w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 ${colorClass}`}
+                          day={day}
+                          onHover={setHoveredDay}
+                          colorClass={colorClass}
                         />
                       );
                     })}

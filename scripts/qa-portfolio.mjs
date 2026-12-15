@@ -66,6 +66,7 @@ async function openPage(viewport) {
   await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   await page.locator('h1').waitFor({ state: 'visible' });
   await page.waitForTimeout(450);
+  await page.locator('#about img').evaluate(async (image) => { image.loading = 'eager'; await image.decode(); });
   return page;
 }
 
@@ -97,10 +98,10 @@ for (const viewport of viewports) {
       }).filter((element) => element.right > innerWidth + 1 && element.width > 0).sort((a, b) => b.right - a.right).slice(0, 12),
       missingAnchors: [...new Set(missingAnchors)],
       brokenImages: images.filter((image) => !image.complete || image.width === 0),
-      mascotVisible: Boolean(document.querySelector('[aria-label^="Pixel the coding buddy"]')?.getClientRects().length),
-      illustrationVisible: [...document.querySelectorAll('svg title')].some((title) => title.textContent.includes('developer working') && title.closest('svg')?.getClientRects().length),
+      mascotVisible: Boolean(document.querySelector('.hanging-mascot')?.getClientRects().length),
+      illustrationVisible: Boolean(document.querySelector('.hero-art')?.getClientRects().length),
       dockRect: (() => {
-        const dock = document.querySelector('.floating-dock');
+        const dock = document.querySelector('.desktop-nav-dock, .mobile-nav-dock');
         if (!dock) return null;
         const rect = dock.getBoundingClientRect();
         return { left: rect.left, right: rect.right, width: rect.width, bottom: rect.bottom };
@@ -148,7 +149,7 @@ for (const viewport of viewports) {
 
 const desktop = await openPage(viewports[0]);
 
-const illustration = desktop.getByRole('img', { name: 'Illustration of a developer working at a laptop' });
+const illustration = desktop.locator('#home .hero-art');
 check('developer illustration is visible at desktop', await illustration.isVisible());
 check('Cambodia local time and animated binary layer are present', await desktop.locator('#home time').count() === 1 && await desktop.locator('.interactive-binary').count() === 1);
 
@@ -160,17 +161,18 @@ await desktop.waitForTimeout(120);
 const pointerAfter = await atmosphere.evaluate((element) => getComputedStyle(element).getPropertyValue('--pointer-x').trim());
 check('cursor spotlight follows pointer', pointerBefore !== pointerAfter, `${pointerBefore} -> ${pointerAfter}; home=${JSON.stringify(homeRect)}`);
 
-const profile = desktop.locator('#home img');
-await desktop.mouse.move(100, 520);
+const profile = desktop.locator('#home .hero-art');
+const profileBox = await profile.boundingBox();
+await desktop.mouse.move(profileBox.x + profileBox.width * 0.2, profileBox.y + profileBox.height * 0.4);
 await desktop.waitForTimeout(250);
 const profileBefore = await profile.boundingBox();
-const profileParentBefore = await profile.evaluate((element) => getComputedStyle(element.parentElement.parentElement).transform);
-await desktop.mouse.move(80, 520);
+const profileParentBefore = await profile.evaluate((element) => getComputedStyle(element).translate);
+await desktop.mouse.move(profileBox.x + profileBox.width * 0.3, profileBox.y + profileBox.height * 0.4);
 await desktop.waitForTimeout(100);
-await desktop.mouse.move(1810, 500);
+await desktop.mouse.move(profileBox.x + profileBox.width * 0.8, profileBox.y + profileBox.height * 0.6);
 await desktop.waitForTimeout(260);
 const profileAfter = await profile.boundingBox();
-const profileParentAfter = await profile.evaluate((element) => getComputedStyle(element.parentElement.parentElement).transform);
+const profileParentAfter = await profile.evaluate((element) => getComputedStyle(element).translate);
 check('hero profile parallax responds to cursor', Boolean(profileBefore && profileAfter && (Math.abs(profileAfter.x - profileBefore.x) > 0.5 || Math.abs(profileAfter.y - profileBefore.y) > 0.5 || profileParentBefore !== profileParentAfter)), `position ${JSON.stringify(profileBefore)} -> ${JSON.stringify(profileAfter)}; transform ${profileParentBefore} -> ${profileParentAfter}`);
 
 const canvas = desktop.locator('.interactive-background');
@@ -179,15 +181,16 @@ await desktop.waitForTimeout(150);
 const particleFrameAfter = await canvas.evaluate((element) => element.toDataURL());
 check('particle canvas animates', particleFrameBefore !== particleFrameAfter);
 
-const mascot = desktop.getByRole('button', { name: /Pixel the coding buddy/ });
-check('interactive mascot is visible', await mascot.isVisible());
-const mascotBefore = await mascot.boundingBox();
-await mascot.click({ force: true });
-await desktop.waitForTimeout(80);
-const mascotDuringHop = await mascot.boundingBox();
-check('mascot click triggers a spring hop', Boolean(mascotBefore && mascotDuringHop && mascotDuringHop.y < mascotBefore.y - 3), `y ${mascotBefore?.y} -> ${mascotDuringHop?.y}`);
+const mascot = desktop.locator('.hanging-mascot');
+check('hanging coffee mascot is visible', await mascot.isVisible());
+const mascotBox = await mascot.boundingBox();
+const mascotAngleBefore = await mascot.evaluate((element) => getComputedStyle(element).transform);
+await desktop.mouse.move(mascotBox.x + mascotBox.width * 0.15, mascotBox.y + mascotBox.height * 0.55);
+await desktop.waitForTimeout(250);
+const mascotAngleAfter = await mascot.evaluate((element) => getComputedStyle(element).transform);
+check('hanging mascot swings with a spring response', mascotAngleBefore !== mascotAngleAfter, `${mascotAngleBefore} -> ${mascotAngleAfter}`);
 
-const dock = desktop.locator('.floating-dock');
+const dock = desktop.locator('.desktop-nav-dock');
 const projectDockLink = dock.getByRole('link', { name: 'Projects' });
 await projectDockLink.hover();
 await desktop.waitForTimeout(100);
@@ -206,6 +209,7 @@ check('project category filtering works', mobileProjectCount === 1, `Mobile filt
 await projectsSection.getByRole('button', { name: 'All projects' }).click();
 await projectsSection.getByRole('button', { name: 'Details' }).first().click();
 const dialog = desktop.getByRole('dialog');
+await dialog.waitFor({ state: 'visible', timeout: 5000 });
 const dialogOpened = await dialog.isVisible();
 await desktop.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Close project details');
 const focusInsideDialog = await desktop.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'Close project details');
@@ -222,21 +226,20 @@ const lightProjectBackground = await projectsSection.evaluate((element) => ({ co
 await desktop.reload({ waitUntil: 'domcontentloaded' });
 await desktop.locator('h1').waitFor({ state: 'visible' });
 const lightThemePersisted = await desktop.locator('html').evaluate((element) => element.classList.contains('light-theme'));
-await desktop.locator('.floating-dock').getByRole('button', { name: 'Switch to dark theme' }).click();
+await desktop.locator('.desktop-nav-dock').getByRole('button', { name: 'Switch to dark theme' }).click();
 const darkThemeRestored = await desktop.locator('html').evaluate((element) => !element.classList.contains('light-theme'));
 check('light/dark theme toggles and persists through reload', lightThemeActive && lightThemePersisted && darkThemeRestored, `light projects background=${JSON.stringify(lightProjectBackground)}`);
 
-const soundToggle = desktop.locator('.floating-dock').getByRole('button', { name: 'Enable interface sounds' });
+const soundToggle = desktop.locator('.desktop-nav-dock').getByRole('button', { name: 'Enable interface sounds' });
 await soundToggle.click();
 const enabledToneCount = await desktop.evaluate(() => window.__toneCount);
-await desktop.locator('#home').scrollIntoViewIfNeeded();
-await desktop.getByRole('button', { name: /Pixel the coding buddy/ }).click({ force: true });
+await desktop.locator('.desktop-nav-dock').getByRole('link', { name: 'Projects', exact: true }).click();
 await desktop.waitForTimeout(150);
 const playedToneCount = await desktop.evaluate(() => window.__toneCount);
 const maxGain = await desktop.evaluate(() => Math.max(0, ...window.__gainValues));
-await desktop.locator('.floating-dock').getByRole('button', { name: 'Mute interface sounds' }).click();
+await desktop.locator('.desktop-nav-dock').getByRole('button', { name: 'Mute interface sounds' }).click();
 const mutedToneCount = await desktop.evaluate(() => window.__toneCount);
-await desktop.getByRole('button', { name: /Pixel the coding buddy/ }).click({ force: true });
+await desktop.locator('.desktop-nav-dock').getByRole('link', { name: 'About', exact: true }).click();
 await desktop.waitForTimeout(150);
 const countAfterMutedInteraction = await desktop.evaluate(() => window.__toneCount);
 check('sound toggle enables UI tones and mute silences interactions', playedToneCount > enabledToneCount && countAfterMutedInteraction === mutedToneCount, `enabled=${enabledToneCount}, after mascot=${playedToneCount}, muted=${mutedToneCount}, after muted mascot=${countAfterMutedInteraction}`);
@@ -281,7 +284,7 @@ const reducedMotionResult = await reducedMotionPage.evaluate(async () => {
   return {
     preferenceDetected: matchMedia('(prefers-reduced-motion: reduce)').matches,
     scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
-    mascotAnimationDuration: getComputedStyle(document.querySelector('.mascot-wave')).animationDuration,
+    mascotAnimationDuration: getComputedStyle(document.querySelector('.mascot-swing')).animationDuration,
     particleCanvasStatic: frameOne === frameTwo
   };
 });

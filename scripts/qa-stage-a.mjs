@@ -14,7 +14,7 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 },
   { name: 'small-mobile', width: 320, height: 568 }
 ];
-const result = { baseUrl, viewports: [], interactionChecks: [], consoleErrors: [], pageErrors: [], requestFailures: [] };
+const result = { baseUrl, viewports: [], interactionChecks: [], consoleErrors: [], externalResourceFailures: [], pageErrors: [], requestFailures: [] };
 const browser = await chromium.launch({ headless: true });
 await fs.mkdir(screenshotsDir, { recursive: true });
 
@@ -26,7 +26,11 @@ for (const viewport of viewports) {
   const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.on('console', (message) => {
-    if (message.type() === 'error') result.consoleErrors.push({ viewport: viewport.name, message: message.text() });
+    if (message.type() === 'error') {
+      const issue = { viewport: viewport.name, message: message.text() };
+      if (message.text().includes('ERR_NETWORK_ACCESS_DENIED')) result.externalResourceFailures.push(issue);
+      else result.consoleErrors.push(issue);
+    }
   });
   page.on('pageerror', (error) => result.pageErrors.push({ viewport: viewport.name, message: error.message }));
   page.on('requestfailed', (request) => result.requestFailures.push({ viewport: viewport.name, url: request.url(), error: request.failure()?.errorText }));
@@ -103,7 +107,12 @@ for (const viewport of viewports) {
 
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 const page = await context.newPage();
-page.on('console', (message) => { if (message.type() === 'error') result.consoleErrors.push({ viewport: 'interaction', message: message.text() }); });
+page.on('console', (message) => {
+  if (message.type() !== 'error') return;
+  const issue = { viewport: 'interaction', message: message.text() };
+  if (message.text().includes('ERR_NETWORK_ACCESS_DENIED')) result.externalResourceFailures.push(issue);
+  else result.consoleErrors.push(issue);
+});
 page.on('pageerror', (error) => result.pageErrors.push({ viewport: 'interaction', message: error.message }));
 await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
 await page.getByRole('heading', { level: 1 }).waitFor({ state: 'visible' });
@@ -116,6 +125,7 @@ await page.getByRole('button', { name: 'All projects' }).click();
 await page.getByRole('button', { name: 'Details' }).first().click();
 const dialog = page.getByRole('dialog');
 await dialog.waitFor({ state: 'visible' });
+await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Close project details');
 const focusInside = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'Close project details');
 await page.keyboard.press('Escape');
 await dialog.waitFor({ state: 'detached' });
@@ -146,7 +156,8 @@ result.summary = {
   viewportOverflows: result.viewports.filter((item) => item.horizontalOverflow).map((item) => item.name),
   consoleErrorCount: result.consoleErrors.length,
   pageErrorCount: result.pageErrors.length,
-  requestFailureCount: result.requestFailures.length
+  requestFailureCount: result.requestFailures.length,
+  externalResourceFailureCount: result.externalResourceFailures.length
 };
 await fs.writeFile(path.join(screenshotsDir, 'stage-a-qa-results.json'), JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result, null, 2));

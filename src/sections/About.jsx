@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/personal';
-import profileImg from '../assets/profile.png';
+import profileImg from '../assets/profile.webp';
 
 export default function About() {
   return (
@@ -20,6 +20,7 @@ export default function About() {
             width="1024"
             height="1536"
             loading="lazy"
+            decoding="async"
             className="about-photo"
           />
           <span className="about-photo-caption">{personalInfo.locationDetails} · {personalInfo.academicYear}</span>

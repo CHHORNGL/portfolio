@@ -1,0 +1,70 @@
+{
+  "lighthouse": {
+    "desktop": {
+      "before": {
+        "scores": {
+          "performance": 73,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 92
+        },
+        "lcp": "3.1 s",
+        "totalBlockingTime": "0 ms",
+        "cumulativeLayoutShift": "0"
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": "0.7 s",
+        "totalBlockingTime": "0 ms",
+        "cumulativeLayoutShift": "0"
+      }
+    },
+    "mobile": {
+      "before": {
+        "scores": {
+          "performance": 65,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 92
+        },
+        "lcp": "13.1 s",
+        "totalBlockingTime": "60 ms",
+        "cumulativeLayoutShift": "0"
+      },
+      "after": {
+        "scores": {
+          "performance": 92,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": "3.0 s",
+        "totalBlockingTime": "160 ms",
+        "cumulativeLayoutShift": "0"
+      }
+    }
+  },
+  "localTransfer": {
+    "desktop": {
+      "beforeBytes": 4451261,
+      "afterBytes": 619735,
+      "reductionPercent": 86,
+      "heroImageBeforeBytes": 2255790,
+      "heroImageAfterBytes": 200664,
+      "heroImageReductionPercent": 91
+    },
+    "mobile": {
+      "beforeBytes": 2400300,
+      "afterBytes": 457377,
+      "reductionPercent": 81,
+      "heroImageBeforeBytes": 2255790,
+      "heroImageAfterBytes": 200664,
+      "heroImageReductionPercent": 91
+    }
+  }
+}

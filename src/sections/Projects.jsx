@@ -1,9 +1,10 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Layers, Server, Smartphone, Cpu, Coffee } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
-import ProjectModal from '../components/ProjectModal';
 import { projects } from '../data/projects';
+
+const ProjectModal = lazy(() => import('../components/ProjectModal'));
 
 const categories = [
   { id: 'all', label: 'All projects', icon: Layers },
@@ -15,8 +16,13 @@ const categories = [
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [hasOpenedModal, setHasOpenedModal] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const closeProject = useCallback(() => setSelectedProject(null), []);
+  const selectProject = useCallback((project) => {
+    setHasOpenedModal(true);
+    setSelectedProject(project);
+  }, []);
 
   const filteredProjects = useMemo(
     () => activeCategory === 'all'
@@ -76,18 +82,22 @@ export default function Projects() {
                 key={project.id}
                 project={project}
                 index={index}
-                onSelect={setSelectedProject}
+                onSelect={selectProject}
               />
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
-      <ProjectModal
-        project={selectedProject}
-        isOpen={Boolean(selectedProject)}
-        onClose={closeProject}
-      />
+      {hasOpenedModal && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            isOpen={Boolean(selectedProject)}
+            onClose={closeProject}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

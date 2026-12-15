@@ -1,0 +1,92 @@
+[
+  {
+    "viewport": "desktop",
+    "url": "http://127.0.0.1:4173/",
+    "domContentLoadedMs": 2766,
+    "loadEventMs": 2766,
+    "firstContentfulPaintMs": 2972,
+    "lcpMs": 3000,
+    "localTransferBytes": 4451261,
+    "localDecodedBytes": 4786900,
+    "resources": [
+      {
+        "url": "/assets/index-CKTE3RT0.css",
+        "transferBytes": 12050,
+        "decodedBytes": 53017,
+        "durationMs": 10
+      },
+      {
+        "url": "/assets/index-BX0uEyuK.js",
+        "transferBytes": 132460,
+        "decodedBytes": 427732,
+        "durationMs": 166
+      },
+      {
+        "url": "/assets/hero-developer-CfFVS-jA.png",
+        "transferBytes": 2255790,
+        "decodedBytes": 2255490,
+        "durationMs": 87
+      },
+      {
+        "url": "/assets/profile-CEjM3sbi.png",
+        "transferBytes": 2050961,
+        "decodedBytes": 2050661,
+        "durationMs": 15
+      }
+    ],
+    "heroImageBytes": 2255790,
+    "fontsLoaded": true,
+    "failedRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        "reason": "net::ERR_NETWORK_ACCESS_DENIED"
+      },
+      {
+        "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+        "reason": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    ]
+  },
+  {
+    "viewport": "mobile",
+    "url": "http://127.0.0.1:4173/",
+    "domContentLoadedMs": 40,
+    "loadEventMs": 41,
+    "firstContentfulPaintMs": 152,
+    "lcpMs": 164,
+    "localTransferBytes": 2400300,
+    "localDecodedBytes": 2736239,
+    "resources": [
+      {
+        "url": "/assets/index-BX0uEyuK.js",
+        "transferBytes": 132460,
+        "decodedBytes": 427732,
+        "durationMs": 16
+      },
+      {
+        "url": "/assets/index-CKTE3RT0.css",
+        "transferBytes": 12050,
+        "decodedBytes": 53017,
+        "durationMs": 7
+      },
+      {
+        "url": "/assets/hero-developer-CfFVS-jA.png",
+        "transferBytes": 2255790,
+        "decodedBytes": 2255490,
+        "durationMs": 63
+      }
+    ],
+    "heroImageBytes": 2255790,
+    "fontsLoaded": true,
+    "failedRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        "reason": "net::ERR_NETWORK_ACCESS_DENIED"
+      },
+      {
+        "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+        "reason": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "baseUrl": "http://127.0.0.1:5173/",
+  "baseUrl": "http://127.0.0.1:4174/",
   "viewports": [
     {
       "name": "wide-desktop",
@@ -7,7 +7,7 @@
       "documentWidth": 1920,
       "bodyWidth": 1920,
       "illustrationLoaded": true,
-      "illustrationNaturalWidth": 1448,
+      "illustrationNaturalWidth": 650,
       "profileLoaded": true,
       "projectImmediatelyAfterHero": true,
       "dock": {
@@ -28,7 +28,7 @@
       "documentWidth": 1440,
       "bodyWidth": 1440,
       "illustrationLoaded": true,
-      "illustrationNaturalWidth": 1448,
+      "illustrationNaturalWidth": 650,
       "profileLoaded": true,
       "projectImmediatelyAfterHero": true,
       "dock": {
@@ -49,7 +49,7 @@
       "documentWidth": 768,
       "bodyWidth": 768,
       "illustrationLoaded": true,
-      "illustrationNaturalWidth": 1448,
+      "illustrationNaturalWidth": 345,
       "profileLoaded": true,
       "projectImmediatelyAfterHero": true,
       "dock": {
@@ -70,7 +70,7 @@
       "documentWidth": 390,
       "bodyWidth": 390,
       "illustrationLoaded": true,
-      "illustrationNaturalWidth": 1448,
+      "illustrationNaturalWidth": 296,
       "profileLoaded": true,
       "projectImmediatelyAfterHero": true,
       "dock": {
@@ -91,7 +91,7 @@
       "documentWidth": 320,
       "bodyWidth": 320,
       "illustrationLoaded": true,
-      "illustrationNaturalWidth": 1448,
+      "illustrationNaturalWidth": 243,
       "profileLoaded": true,
       "projectImmediatelyAfterHero": true,
       "dock": {
@@ -116,7 +116,7 @@
     {
       "name": "wide-desktop: hero art and portrait loaded",
       "passed": true,
-      "detail": "hero=1448, portrait=true"
+      "detail": "hero=650, portrait=true"
     },
     {
       "name": "wide-desktop: Projects follows hero and anchors resolve",
@@ -131,7 +131,7 @@
     {
       "name": "desktop: hero art and portrait loaded",
       "passed": true,
-      "detail": "hero=1448, portrait=true"
+      "detail": "hero=650, portrait=true"
     },
     {
       "name": "desktop: Projects follows hero and anchors resolve",
@@ -146,7 +146,7 @@
     {
       "name": "tablet: hero art and portrait loaded",
       "passed": true,
-      "detail": "hero=1448, portrait=true"
+      "detail": "hero=345, portrait=true"
     },
     {
       "name": "tablet: Projects follows hero and anchors resolve",
@@ -171,7 +171,7 @@
     {
       "name": "mobile: hero art and portrait loaded",
       "passed": true,
-      "detail": "hero=1448, portrait=true"
+      "detail": "hero=296, portrait=true"
     },
     {
       "name": "mobile: Projects follows hero and anchors resolve",
@@ -196,7 +196,7 @@
     {
       "name": "small-mobile: hero art and portrait loaded",
       "passed": true,
-      "detail": "hero=1448, portrait=true"
+      "detail": "hero=243, portrait=true"
     },
     {
       "name": "small-mobile: Projects follows hero and anchors resolve",
@@ -234,154 +234,26 @@
       "detail": "changed=true, persisted=true"
     }
   ],
-  "consoleErrors": [
-    {
-      "viewport": "wide-desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "wide-desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "wide-desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
+  "consoleErrors": [],
+  "externalResourceFailures": [
     {
       "viewport": "desktop",
       "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
       "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "interaction",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "interaction",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "interaction",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "interaction",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "interaction",
       "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     }
   ],
   "pageErrors": [],
   "requestFailures": [
     {
-      "viewport": "wide-desktop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "wide-desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "wide-desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_ABORTED"
-    },
-    {
       "viewport": "desktop",
       "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
       "error": "net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "viewport": "tablet",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_ABORTED"
-    },
-    {
-      "viewport": "tablet",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
       "viewport": "mobile",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
       "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
       "error": "net::ERR_NETWORK_ACCESS_DENIED"
     }
@@ -390,8 +262,9 @@
     "checksPassed": 25,
     "checksFailed": 0,
     "viewportOverflows": [],
-    "consoleErrorCount": 18,
+    "consoleErrorCount": 0,
     "pageErrorCount": 0,
-    "requestFailureCount": 15
+    "requestFailureCount": 2,
+    "externalResourceFailureCount": 2
   }
 }

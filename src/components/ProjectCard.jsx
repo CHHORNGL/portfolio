@@ -1,19 +1,36 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { memo } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Github } from './BrandIcons';
 import ProjectVisual from './ProjectVisual';
 
-export default function ProjectCard({ project, index, onSelect }) {
+function ProjectCard({ project, index, onSelect }) {
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 180, damping: 18, mass: 0.45 });
+  const springY = useSpring(pointerY, { stiffness: 180, damping: 18, mass: 0.45 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-3.5, 3.5]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [3.5, -3.5]);
+
   const updateSpotlight = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
     event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+    if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pointerX.set(x);
+      pointerY.set(y);
+    }
   };
+
+  const resetTilt = () => { pointerX.set(0); pointerY.set(0); };
 
   return (
     <motion.article
       onPointerMove={updateSpotlight}
+      onPointerLeave={resetTilt}
+      style={{ rotateX, rotateY, transformPerspective: 900, transformStyle: 'preserve-3d' }}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-48px' }}
@@ -82,3 +99,5 @@ export default function ProjectCard({ project, index, onSelect }) {
     </motion.article>
   );
 }
+
+export default memo(ProjectCard);

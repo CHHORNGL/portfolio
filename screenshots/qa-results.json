@@ -1,6 +1,6 @@
 {
-  "baseUrl": "http://127.0.0.1:5173/",
-  "startedAt": "2026-12-15T11:35:53.781Z",
+  "baseUrl": "http://127.0.0.1:4174/",
+  "startedAt": "2026-12-15T15:04:35.200Z",
   "viewports": [
     {
       "name": "desktop",
@@ -14,21 +14,21 @@
           "top": 0,
           "left": 0,
           "width": 1920,
-          "height": 1080,
+          "height": 994,
           "opacity": "1"
         },
         "heading": {
-          "top": 239,
-          "left": 368,
-          "width": 671,
-          "height": 96,
+          "top": 329,
+          "left": 240,
+          "width": 757,
+          "height": 131,
           "opacity": "1"
         },
         "image": {
-          "top": 137,
-          "left": 1096,
-          "width": 447,
-          "height": 559,
+          "top": 274,
+          "left": 1035,
+          "width": 645,
+          "height": 484,
           "opacity": "1"
         }
       },
@@ -43,10 +43,18 @@
         },
         {
           "tag": "HEADER",
-          "className": "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent",
+          "className": "site-header",
           "top": 0,
-          "height": 77,
+          "height": 76,
           "position": "fixed",
+          "marginTop": "0px"
+        },
+        {
+          "tag": "NAV",
+          "className": "mobile-nav-dock",
+          "top": 0,
+          "height": 0,
+          "position": "static",
           "marginTop": "0px"
         },
         {
@@ -59,17 +67,17 @@
         },
         {
           "tag": "MAIN",
-          "className": "relative z-10",
+          "className": "app-content relative z-10",
           "top": 0,
-          "height": 7153,
+          "height": 7295,
           "position": "relative",
           "marginTop": "0px"
         },
         {
           "tag": "DIV",
           "className": "relative z-10",
-          "top": 7153,
-          "height": 97,
+          "top": 7295,
+          "height": 107,
           "position": "relative",
           "marginTop": "0px"
         }
@@ -82,10 +90,10 @@
       "mascotVisible": true,
       "illustrationVisible": true,
       "dockRect": {
-        "left": 656.904296875,
-        "right": 1263.095703125,
-        "width": 606.19140625,
-        "bottom": 1057.878173828125
+        "left": 669.71875,
+        "right": 1250.28125,
+        "width": 580.5625,
+        "bottom": 66
       },
       "mobileMenuButtonVisible": false,
       "heatmapScrollContainerPresent": true,
@@ -107,21 +115,21 @@
           "top": 0,
           "left": 0,
           "width": 1440,
-          "height": 900,
+          "height": 837,
           "opacity": "1"
         },
         "heading": {
-          "top": 239,
-          "left": 128,
-          "width": 671,
-          "height": 96,
+          "top": 256,
+          "left": 40,
+          "width": 714,
+          "height": 122,
           "opacity": "1"
         },
         "image": {
-          "top": 137,
-          "left": 856,
-          "width": 447,
-          "height": 559,
+          "top": 210,
+          "left": 792,
+          "width": 608,
+          "height": 456,
           "opacity": "1"
         }
       },
@@ -136,10 +144,18 @@
         },
         {
           "tag": "HEADER",
-          "className": "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent",
+          "className": "site-header",
           "top": 0,
-          "height": 77,
+          "height": 76,
           "position": "fixed",
+          "marginTop": "0px"
+        },
+        {
+          "tag": "NAV",
+          "className": "mobile-nav-dock",
+          "top": 0,
+          "height": 0,
+          "position": "static",
           "marginTop": "0px"
         },
         {
@@ -152,17 +168,17 @@
         },
         {
           "tag": "MAIN",
-          "className": "relative z-10",
+          "className": "app-content relative z-10",
           "top": 0,
-          "height": 6973,
+          "height": 7093,
           "position": "relative",
           "marginTop": "0px"
         },
         {
           "tag": "DIV",
           "className": "relative z-10",
-          "top": 6973,
-          "height": 97,
+          "top": 7093,
+          "height": 107,
           "position": "relative",
           "marginTop": "0px"
         }
@@ -175,10 +191,10 @@
       "mascotVisible": true,
       "illustrationVisible": true,
       "dockRect": {
-        "left": 414.94586181640625,
-        "right": 1025.05419921875,
-        "width": 610.1083374023438,
-        "bottom": 876.1327514648438
+        "left": 429.71875,
+        "right": 1010.28125,
+        "width": 580.5625,
+        "bottom": 66
       },
       "mobileMenuButtonVisible": false,
       "heatmapScrollContainerPresent": true,
@@ -200,21 +216,21 @@
           "top": 0,
           "left": 0,
           "width": 768,
-          "height": 1307,
+          "height": 783,
           "opacity": "1"
         },
         "heading": {
-          "top": 206,
-          "left": 24,
-          "width": 720,
-          "height": 60,
+          "top": 242,
+          "left": 28,
+          "width": 389,
+          "height": 66,
           "opacity": "1"
         },
         "image": {
-          "top": 680,
-          "left": 169,
-          "width": 430,
-          "height": 537,
+          "top": 300,
+          "left": 437,
+          "width": 303,
+          "height": 227,
           "opacity": "1"
         }
       },
@@ -229,9 +245,17 @@
         },
         {
           "tag": "HEADER",
-          "className": "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent",
+          "className": "site-header",
           "top": 0,
-          "height": 77,
+          "height": 76,
+          "position": "fixed",
+          "marginTop": "0px"
+        },
+        {
+          "tag": "NAV",
+          "className": "mobile-nav-dock",
+          "top": 966,
+          "height": 48,
           "position": "fixed",
           "marginTop": "0px"
         },
@@ -245,17 +269,17 @@
         },
         {
           "tag": "MAIN",
-          "className": "relative z-10",
+          "className": "app-content relative z-10",
           "top": 0,
-          "height": 8499,
+          "height": 7465,
           "position": "relative",
           "marginTop": "0px"
         },
         {
           "tag": "DIV",
           "className": "relative z-10",
-          "top": 8499,
-          "height": 97,
+          "top": 7465,
+          "height": 159,
           "position": "relative",
           "marginTop": "0px"
         }
@@ -265,110 +289,38 @@
       "overflowCandidates": [
         {
           "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
+          "className": "min-w-[720px]",
           "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
+          "left": 61,
+          "right": 781,
+          "width": 720,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "flex gap-[3px] sm:gap-1",
           "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
+          "left": 61,
+          "right": 781,
+          "width": 720,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
+          "left": 554,
+          "right": 778,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 873,
-          "right": 885,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
-          "text": "",
-          "left": 857,
-          "right": 869,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 857,
-          "right": 869,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 857,
-          "right": 869,
-          "width": 12,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 857,
-          "right": 869,
-          "width": 12,
+          "left": 554,
+          "right": 778,
+          "width": 224,
           "overflow": "visible"
         }
       ],
@@ -377,10 +329,10 @@
       "mascotVisible": true,
       "illustrationVisible": true,
       "dockRect": {
-        "left": 77.96832275390625,
-        "right": 690.0316772460938,
-        "width": 612.0633544921875,
-        "bottom": 999.2615966796875
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "bottom": 0
       },
       "mobileMenuButtonVisible": true,
       "heatmapScrollContainerPresent": true,
@@ -402,21 +354,21 @@
           "top": 0,
           "left": 0,
           "width": 390,
-          "height": 1278,
+          "height": 829,
           "opacity": "1"
         },
         "heading": {
-          "top": 206,
-          "left": 24,
-          "width": 342,
-          "height": 48,
+          "top": 183,
+          "left": 16,
+          "width": 358,
+          "height": 67,
           "opacity": "1"
         },
         "image": {
-          "top": 800,
-          "left": 33,
-          "width": 324,
-          "height": 405,
+          "top": 583,
+          "left": 59,
+          "width": 272,
+          "height": 204,
           "opacity": "1"
         }
       },
@@ -431,9 +383,17 @@
         },
         {
           "tag": "HEADER",
-          "className": "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent",
+          "className": "site-header",
           "top": 0,
-          "height": 77,
+          "height": 68,
+          "position": "fixed",
+          "marginTop": "0px"
+        },
+        {
+          "tag": "NAV",
+          "className": "mobile-nav-dock",
+          "top": 787,
+          "height": 47,
           "position": "fixed",
           "marginTop": "0px"
         },
@@ -447,17 +407,17 @@
         },
         {
           "tag": "MAIN",
-          "className": "relative z-10",
+          "className": "app-content relative z-10",
           "top": 0,
-          "height": 11132,
+          "height": 10253,
           "position": "relative",
           "marginTop": "0px"
         },
         {
           "tag": "DIV",
           "className": "relative z-10",
-          "top": 11132,
-          "height": 137,
+          "top": 10253,
+          "height": 169,
           "position": "relative",
           "marginTop": "0px"
         }
@@ -469,8 +429,8 @@
           "tag": "DIV",
           "className": "min-w-[720px]",
           "text": "",
-          "left": 45,
-          "right": 765,
+          "left": 37,
+          "right": 757,
           "width": 720,
           "overflow": "visible"
         },
@@ -478,111 +438,57 @@
           "tag": "DIV",
           "className": "flex gap-[3px] sm:gap-1",
           "text": "",
-          "left": 45,
-          "right": 765,
+          "left": 37,
+          "right": 757,
           "width": 720,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 192,
+          "right": 416,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 192,
+          "right": 416,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 192,
+          "right": 416,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
-          "text": "",
-          "left": 695,
-          "right": 705,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 695,
-          "right": 705,
-          "width": 10,
+          "left": 192,
+          "right": 416,
+          "width": 224,
           "overflow": "visible"
         }
       ],
       "missingAnchors": [],
       "brokenImages": [],
       "mascotVisible": true,
-      "illustrationVisible": false,
+      "illustrationVisible": true,
       "dockRect": {
-        "left": 40.27125549316406,
-        "right": 349.72877502441406,
-        "width": 309.45751953125,
-        "bottom": 827.5942993164062
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "bottom": 0
       },
       "mobileMenuButtonVisible": true,
       "heatmapScrollContainerPresent": true,
@@ -604,21 +510,21 @@
           "top": 0,
           "left": 0,
           "width": 320,
-          "height": 1251,
+          "height": 769,
           "opacity": "1"
         },
         "heading": {
-          "top": 206,
-          "left": 24,
-          "width": 272,
-          "height": 48,
+          "top": 162,
+          "left": 16,
+          "width": 288,
+          "height": 58,
           "opacity": "1"
         },
         "image": {
-          "top": 860,
-          "left": 33,
-          "width": 254,
-          "height": 317,
+          "top": 562,
+          "left": 51,
+          "width": 219,
+          "height": 164,
           "opacity": "1"
         }
       },
@@ -633,9 +539,17 @@
         },
         {
           "tag": "HEADER",
-          "className": "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent",
+          "className": "site-header",
           "top": 0,
-          "height": 77,
+          "height": 68,
+          "position": "fixed",
+          "marginTop": "0px"
+        },
+        {
+          "tag": "NAV",
+          "className": "mobile-nav-dock",
+          "top": 511,
+          "height": 47,
           "position": "fixed",
           "marginTop": "0px"
         },
@@ -649,17 +563,17 @@
         },
         {
           "tag": "MAIN",
-          "className": "relative z-10",
+          "className": "app-content relative z-10",
           "top": 0,
-          "height": 12237,
+          "height": 11196,
           "position": "relative",
           "marginTop": "0px"
         },
         {
           "tag": "DIV",
           "className": "relative z-10",
-          "top": 12237,
-          "height": 157,
+          "top": 11196,
+          "height": 187,
           "position": "relative",
           "marginTop": "0px"
         }
@@ -671,8 +585,8 @@
           "tag": "DIV",
           "className": "min-w-[720px]",
           "text": "",
-          "left": 45,
-          "right": 765,
+          "left": 37,
+          "right": 757,
           "width": 720,
           "overflow": "visible"
         },
@@ -680,111 +594,57 @@
           "tag": "DIV",
           "className": "flex gap-[3px] sm:gap-1",
           "text": "",
-          "left": 45,
-          "right": 765,
+          "left": 37,
+          "right": 757,
           "width": 720,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 122,
+          "right": 346,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 122,
+          "right": 346,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
+          "left": 122,
+          "right": 346,
+          "width": 224,
           "overflow": "visible"
         },
         {
           "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
+          "className": "absolute -right-14 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.08] blur-3xl",
           "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 708,
-          "right": 718,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "flex flex-col gap-[3px] sm:gap-1",
-          "text": "",
-          "left": 695,
-          "right": 705,
-          "width": 10,
-          "overflow": "visible"
-        },
-        {
-          "tag": "DIV",
-          "className": "w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 bg-white/[0.01] border-dashed border-white/[0.08]",
-          "text": "",
-          "left": 695,
-          "right": 705,
-          "width": 10,
+          "left": 122,
+          "right": 346,
+          "width": 224,
           "overflow": "visible"
         }
       ],
       "missingAnchors": [],
       "brokenImages": [],
       "mascotVisible": true,
-      "illustrationVisible": false,
+      "illustrationVisible": true,
       "dockRect": {
-        "left": 8,
-        "right": 312,
-        "width": 304,
-        "bottom": 551.1444091796875
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "bottom": 0
       },
       "mobileMenuButtonVisible": true,
       "heatmapScrollContainerPresent": true,
@@ -799,17 +659,17 @@
     {
       "name": "desktop: hero begins at the page top",
       "passed": true,
-      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent\",\"top\":0,\"height\":77,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":1080,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"relative z-10\",\"top\":0,\"height\":7153,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":7153,\"height\":97,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
+      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"site-header\",\"top\":0,\"height\":76,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"NAV\",\"className\":\"mobile-nav-dock\",\"top\":0,\"height\":0,\"position\":\"static\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":1080,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"app-content relative z-10\",\"top\":0,\"height\":7295,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":7295,\"height\":107,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
     },
     {
       "name": "laptop: hero begins at the page top",
       "passed": true,
-      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent\",\"top\":0,\"height\":77,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":900,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"relative z-10\",\"top\":0,\"height\":6973,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":6973,\"height\":97,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
+      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"site-header\",\"top\":0,\"height\":76,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"NAV\",\"className\":\"mobile-nav-dock\",\"top\":0,\"height\":0,\"position\":\"static\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":900,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"app-content relative z-10\",\"top\":0,\"height\":7093,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":7093,\"height\":107,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
     },
     {
       "name": "tablet: hero begins at the page top",
       "passed": true,
-      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent\",\"top\":0,\"height\":77,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":1024,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"relative z-10\",\"top\":0,\"height\":8499,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":8499,\"height\":97,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
+      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"site-header\",\"top\":0,\"height\":76,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"NAV\",\"className\":\"mobile-nav-dock\",\"top\":966,\"height\":48,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":1024,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"app-content relative z-10\",\"top\":0,\"height\":7465,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":7465,\"height\":159,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
     },
     {
       "name": "tablet: mobile menu opens and closes on selection",
@@ -819,7 +679,7 @@
     {
       "name": "mobile: hero begins at the page top",
       "passed": true,
-      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent\",\"top\":0,\"height\":77,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":844,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"relative z-10\",\"top\":0,\"height\":11132,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":11132,\"height\":137,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
+      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"site-header\",\"top\":0,\"height\":68,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"NAV\",\"className\":\"mobile-nav-dock\",\"top\":787,\"height\":47,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":844,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"app-content relative z-10\",\"top\":0,\"height\":10253,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":10253,\"height\":169,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
     },
     {
       "name": "mobile: mobile menu opens and closes on selection",
@@ -829,7 +689,7 @@
     {
       "name": "small-mobile: hero begins at the page top",
       "passed": true,
-      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 border-transparent bg-transparent\",\"top\":0,\"height\":77,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":568,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"relative z-10\",\"top\":0,\"height\":12237,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":12237,\"height\":157,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
+      "detail": "{\"sectionTop\":0,\"rootChildren\":[{\"tag\":\"A\",\"className\":\"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black\",\"top\":-1,\"height\":1,\"position\":\"absolute\",\"marginTop\":\"-1px\"},{\"tag\":\"HEADER\",\"className\":\"site-header\",\"top\":0,\"height\":68,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"NAV\",\"className\":\"mobile-nav-dock\",\"top\":511,\"height\":47,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"interactive-atmosphere\",\"top\":0,\"height\":568,\"position\":\"fixed\",\"marginTop\":\"0px\"},{\"tag\":\"MAIN\",\"className\":\"app-content relative z-10\",\"top\":0,\"height\":11196,\"position\":\"relative\",\"marginTop\":\"0px\"},{\"tag\":\"DIV\",\"className\":\"relative z-10\",\"top\":11196,\"height\":187,\"position\":\"relative\",\"marginTop\":\"0px\"}]}"
     },
     {
       "name": "small-mobile: mobile menu opens and closes on selection",
@@ -849,12 +709,12 @@
     {
       "name": "cursor spotlight follows pointer",
       "passed": true,
-      "detail": "52vw -> 1700px; home={\"x\":0,\"y\":0,\"width\":1920,\"height\":1080}"
+      "detail": "52vw -> 1700px; home={\"x\":0,\"y\":0,\"width\":1920,\"height\":993.59375}"
     },
     {
       "name": "hero profile parallax responds to cursor",
       "passed": true,
-      "detail": "position {\"x\":1098.61181640625,\"y\":137.4591064453125,\"width\":447.34375,\"height\":559.171875} -> {\"x\":1093.340576171875,\"y\":137.3843231201172,\"width\":447.34375,\"height\":559.1718902587891}; transform none -> none"
+      "detail": "position {\"x\":1037.9310302734375,\"y\":274.6982727050781,\"width\":644.9219970703125,\"height\":483.6874694824219} -> {\"x\":1032.1929931640625,\"y\":273.1735534667969,\"width\":644.921875,\"height\":483.6875305175781}; transform 2.91101px 0.776269px -> -2.88513px -0.763947px"
     },
     {
       "name": "particle canvas animates",
@@ -862,19 +722,19 @@
       "detail": ""
     },
     {
-      "name": "interactive mascot is visible",
+      "name": "hanging coffee mascot is visible",
       "passed": true,
       "detail": ""
     },
     {
-      "name": "mascot click triggers a spring hop",
+      "name": "hanging mascot swings with a spring response",
       "passed": true,
-      "detail": "y 114.66604614257812 -> 103.83818054199219"
+      "detail": "none -> matrix(0.986133, -0.165959, 0.165959, 0.986133, 0, 0)"
     },
     {
       "name": "dock item responds to hover",
       "passed": true,
-      "detail": "matrix(1.01355, 0, 0, 1.01355, 0, -0.602239)"
+      "detail": "matrix(1.04464, 0, 0, 1.04464, 0, -1.98398)"
     },
     {
       "name": "dock link scrolls to project section and becomes active",
@@ -894,7 +754,7 @@
     {
       "name": "light/dark theme toggles and persists through reload",
       "passed": true,
-      "detail": "light projects background={\"color\":\"rgb(243, 245, 249)\",\"lightClass\":true,\"selectorMatches\":true,\"className\":\"relative border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28\",\"cssText\":[\"html.light-theme [class*=\\\"bg-[#08090B]\\\"], html.light-theme [class*=\\\"bg-[#090A0C]\\\"] { background-color: rgb(243, 245, 249) !important; }\"]}"
+      "detail": "light projects background={\"color\":\"rgb(9, 9, 11)\",\"lightClass\":true,\"selectorMatches\":false,\"className\":\"content-section projects-section\",\"cssText\":[\"html.light-theme main section:not(#home), html.light-theme [class*=\\\"bg-[#08090B]\\\"], html.light-theme [class*=\\\"bg-[#090A0C]\\\"] { background-color: rgb(243, 245, 249) !important; }\",\"html.light-theme [class*=\\\"bg-[#08090B]\\\"], html.light-theme [class*=\\\"bg-[#090A0C]\\\"], html.light-theme [class*=\\\"bg-[#09090B]\\\"] { background-color: var(--page) !important; }\"]}"
     },
     {
       "name": "sound toggle enables UI tones and mute silences interactions",
@@ -919,7 +779,7 @@
     {
       "name": "reduced motion disables smooth scrolling and background animation",
       "passed": true,
-      "detail": "{\"preferenceDetected\":true,\"scrollBehavior\":\"auto\",\"mascotAnimationDuration\":\"1e-05s\",\"particleCanvasStatic\":true}"
+      "detail": "{\"preferenceDetected\":true,\"scrollBehavior\":\"auto\",\"mascotAnimationDuration\":\"0s\",\"particleCanvasStatic\":true}"
     }
   ],
   "consoleErrors": [
@@ -928,79 +788,7 @@
       "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
       "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
       "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
@@ -1012,101 +800,11 @@
   "requestFailures": [
     {
       "viewport": "desktop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "laptop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "tablet",
       "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
       "error": "net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
       "viewport": "mobile",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "small-mobile",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
-      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-      "error": "net::ERR_NETWORK_ACCESS_DENIED"
-    },
-    {
-      "viewport": "desktop",
       "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
       "error": "net::ERR_NETWORK_ACCESS_DENIED"
     },
@@ -1119,22 +817,22 @@
   "externalLinks": [
     {
       "url": "https://github.com/CHHORNGL",
-      "error": "apiRequestContext.get: connect EACCES 57.155.223.240:443\nCall log:\n\u001b[2m  - → GET https://github.com/CHHORNGL\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
-      "inconclusive": true
-    },
-    {
-      "url": "https://github.com/CHHORNGL/shoes_project",
-      "error": "apiRequestContext.get: connect EACCES 57.155.223.240:443\nCall log:\n\u001b[2m  - → GET https://github.com/CHHORNGL/shoes_project\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
-      "inconclusive": true
-    },
-    {
-      "url": "https://github.com/Seavik2142/mis",
-      "error": "apiRequestContext.get: connect EACCES 57.155.223.240:443\nCall log:\n\u001b[2m  - → GET https://github.com/Seavik2142/mis\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+      "error": "apiRequestContext.get: connect EACCES 20.6.7.17:443\nCall log:\n\u001b[2m  - → GET https://github.com/CHHORNGL\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
       "inconclusive": true
     },
     {
       "url": "https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/",
-      "error": "apiRequestContext.get: connect EACCES 104.18.41.41:443\nconnect EACCES 172.64.146.215:443\nCall log:\n\u001b[2m  - → GET https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+      "error": "apiRequestContext.get: connect EACCES 172.64.146.215:443\nconnect EACCES 104.18.41.41:443\nCall log:\n\u001b[2m  - → GET https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+      "inconclusive": true
+    },
+    {
+      "url": "https://github.com/CHHORNGL/shoes_project",
+      "error": "apiRequestContext.get: connect EACCES 20.6.7.17:443\nCall log:\n\u001b[2m  - → GET https://github.com/CHHORNGL/shoes_project\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+      "inconclusive": true
+    },
+    {
+      "url": "https://github.com/Seavik2142/mis",
+      "error": "apiRequestContext.get: connect EACCES 20.6.7.17:443\nCall log:\n\u001b[2m  - → GET https://github.com/Seavik2142/mis\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
       "inconclusive": true
     },
     {
@@ -1150,23 +848,23 @@
   "reducedMotion": {
     "preferenceDetected": true,
     "scrollBehavior": "auto",
-    "mascotAnimationDuration": "1e-05s",
+    "mascotAnimationDuration": "0s",
     "particleCanvasStatic": true
   },
-  "finishedAt": "2026-12-15T11:36:37.370Z",
+  "finishedAt": "2026-12-15T15:04:58.890Z",
   "summary": {
     "checksPassed": 25,
     "checksFailed": 0,
     "viewportOverflows": [],
     "brokenImages": [],
-    "consoleErrorCount": 21,
+    "consoleErrorCount": 3,
     "pageErrorCount": 0,
     "failedExternalLinks": [],
     "inconclusiveExternalLinks": [
       "https://github.com/CHHORNGL",
+      "https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/",
       "https://github.com/CHHORNGL/shoes_project",
       "https://github.com/Seavik2142/mis",
-      "https://www.linkedin.com/in/chea-cheavchhorng-1906153ba/",
       "https://web.facebook.com/CHEAV.CHHORNG/"
     ]
   }

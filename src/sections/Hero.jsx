@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Clock3, Mail } from 'lucide-react';
 import { Github, Linkedin } from '../components/BrandIcons';
 import { personalInfo } from '../data/personal';
-import heroIllustration from '../assets/hero-developer.png';
+import HangingMascot from '../components/HangingMascot';
+import heroIllustration from '../assets/hero-developer.webp';
+import responsiveHeroIllustration from '../assets/hero-developer-900.webp';
 
 export default function Hero() {
   const [localTime, setLocalTime] = useState(() => new Intl.DateTimeFormat('en-GB', {
@@ -16,6 +18,31 @@ export default function Hero() {
     const interval = window.setInterval(updateTime, 30_000);
     return () => window.clearInterval(interval);
   }, []);
+
+  const updateParallax = (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--parallax-x', `${x * -10}px`);
+    event.currentTarget.style.setProperty('--parallax-y', `${y * -8}px`);
+  };
+
+  const resetParallax = (event) => {
+    event.currentTarget.style.setProperty('--parallax-x', '0px');
+    event.currentTarget.style.setProperty('--parallax-y', '0px');
+  };
+
+  const moveMagneticButton = (event) => {
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--magnetic-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.12}px`);
+    event.currentTarget.style.setProperty('--magnetic-y', `${(event.clientY - bounds.top - bounds.height / 2) * 0.12}px`);
+  };
+  const resetMagneticButton = (event) => {
+    event.currentTarget.style.setProperty('--magnetic-x', '0px');
+    event.currentTarget.style.setProperty('--magnetic-y', '0px');
+  };
 
   return (
     <section id="home" className="hero-section relative isolate overflow-hidden">
@@ -41,10 +68,10 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
+            <a className="button button-primary magnetic-button" href="#projects" onPointerMove={moveMagneticButton} onPointerLeave={resetMagneticButton}>
               View projects <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a className="button button-secondary" href="#contact">
+            <a className="button button-secondary magnetic-button" href="#contact" onPointerMove={moveMagneticButton} onPointerLeave={resetMagneticButton}>
               Get in touch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -69,15 +96,19 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-art-wrap">
+        <div className="hero-art-wrap" onPointerMove={updateParallax} onPointerLeave={resetParallax}>
           <div className="hero-art-ring" aria-hidden="true" />
+          <HangingMascot />
           <img
             className="hero-art"
             src={heroIllustration}
+            srcSet={`${responsiveHeroIllustration} 900w, ${heroIllustration} 1448w`}
+            sizes="(max-width: 420px) 76vw, (max-width: 767px) 300px, (max-width: 1199px) 45vw, 650px"
             alt={`Original comic-style illustration of ${personalInfo.displayName} working at a laptop in an electric blue hoodie`}
             width="1448"
             height="1086"
             fetchPriority="high"
+            decoding="async"
           />
           <p className="hero-art-caption"><span>01</span> PHNOM PENH · CAMBODIA</p>
         </div>

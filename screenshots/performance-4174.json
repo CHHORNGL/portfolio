@@ -1,0 +1,110 @@
+[
+  {
+    "viewport": "desktop",
+    "url": "http://127.0.0.1:4174/",
+    "domContentLoadedMs": 50,
+    "loadEventMs": 51,
+    "firstContentfulPaintMs": 208,
+    "lcpMs": 240,
+    "localTransferBytes": 619735,
+    "localDecodedBytes": 950817,
+    "resources": [
+      {
+        "url": "/fonts/inter-latin.woff2",
+        "transferBytes": 48668,
+        "decodedBytes": 48368,
+        "durationMs": 6
+      },
+      {
+        "url": "/fonts/space-grotesk-latin.woff2",
+        "transferBytes": 22588,
+        "decodedBytes": 22288,
+        "durationMs": 7
+      },
+      {
+        "url": "/assets/index-DORPFqJs.js",
+        "transferBytes": 132591,
+        "decodedBytes": 423882,
+        "durationMs": 20
+      },
+      {
+        "url": "/assets/index-BpWFTuhU.css",
+        "transferBytes": 12162,
+        "decodedBytes": 53453,
+        "durationMs": 8
+      },
+      {
+        "url": "/assets/hero-developer-900-DjqgCFo4.webp",
+        "transferBytes": 200664,
+        "decodedBytes": 200364,
+        "durationMs": 2
+      },
+      {
+        "url": "/fonts/jetbrains-mono-latin.woff2",
+        "transferBytes": 40704,
+        "decodedBytes": 40404,
+        "durationMs": 49
+      },
+      {
+        "url": "/assets/profile-7oBmgDnq.webp",
+        "transferBytes": 162358,
+        "decodedBytes": 162058,
+        "durationMs": 5
+      }
+    ],
+    "heroImageBytes": 200664,
+    "fontsLoaded": true,
+    "failedRequests": []
+  },
+  {
+    "viewport": "mobile",
+    "url": "http://127.0.0.1:4174/",
+    "domContentLoadedMs": 38,
+    "loadEventMs": 40,
+    "firstContentfulPaintMs": 136,
+    "lcpMs": 140,
+    "localTransferBytes": 457377,
+    "localDecodedBytes": 788759,
+    "resources": [
+      {
+        "url": "/fonts/inter-latin.woff2",
+        "transferBytes": 48668,
+        "decodedBytes": 48368,
+        "durationMs": 5
+      },
+      {
+        "url": "/fonts/space-grotesk-latin.woff2",
+        "transferBytes": 22588,
+        "decodedBytes": 22288,
+        "durationMs": 5
+      },
+      {
+        "url": "/assets/index-BpWFTuhU.css",
+        "transferBytes": 12162,
+        "decodedBytes": 53453,
+        "durationMs": 7
+      },
+      {
+        "url": "/assets/index-DORPFqJs.js",
+        "transferBytes": 132591,
+        "decodedBytes": 423882,
+        "durationMs": 15
+      },
+      {
+        "url": "/assets/hero-developer-900-DjqgCFo4.webp",
+        "transferBytes": 200664,
+        "decodedBytes": 200364,
+        "durationMs": 2
+      },
+      {
+        "url": "/fonts/jetbrains-mono-latin.woff2",
+        "transferBytes": 40704,
+        "decodedBytes": 40404,
+        "durationMs": 39
+      }
+    ],
+    "heroImageBytes": 200664,
+    "fontsLoaded": true,
+    "failedRequests": []
+  }
+]
