@@ -3,7 +3,8 @@ import React from 'react';
 export function Github({ className = 'w-4 h-4', ...props }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -22,7 +23,8 @@ export function Github({ className = 'w-4 h-4', ...props }) {
 export function Linkedin({ className = 'w-4 h-4', ...props }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -42,7 +44,8 @@ export function Linkedin({ className = 'w-4 h-4', ...props }) {
 export function Facebook({ className = 'w-4 h-4', ...props }) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

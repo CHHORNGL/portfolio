@@ -13,18 +13,12 @@ export const projects = [
       "Interactive cart & instant checkout calculation",
       "Wishlist / persistent favorites system",
       "Responsive mobile layout (iOS & Android)",
-      "Smooth 60 FPS transition animations",
+      "Smooth transition animations",
       "Clean modular component architecture"
     ],
     buttons: {
-      github: "https://github.com/CHHORNGL/shoes_project",
-      viewProject: true
+      github: "https://github.com/CHHORNGL/shoes_project"
     },
-    metrics: [
-      { label: "Platform", value: "iOS & Android" },
-      { label: "Rendering", value: "60 FPS Native" },
-      { label: "Architecture", value: "Modular State" }
-    ],
     // Detailed modal content
     overview:
       "A cross-platform mobile shopping application engineered with Flutter and Dart. Designed for seamless user interactions with snappy animations, smooth product browsing, persistent user favorites, and real-time shopping cart calculations.",
@@ -34,8 +28,6 @@ export const projects = [
       "Constructed a high-performance, reactive Flutter widget tree with clean state management, modular components, and fluid micro-interactions to create a native-feeling shopping journey.",
     category: "Mobile Application",
     accent: "from-sky-500/20 via-blue-500/10 to-transparent",
-    glowColor: "rgba(56, 189, 248, 0.25)",
-    previewType: "mobile"
   },
   {
     id: "management-info-system",
@@ -55,14 +47,8 @@ export const projects = [
       "Normalized relational schema for transactional integrity"
     ],
     buttons: {
-      github: "https://github.com/Seavik2142/mis",
-      viewProject: true
+      github: "https://github.com/Seavik2142/mis"
     },
-    metrics: [
-      { label: "Backend API", value: "FastAPI / Python" },
-      { label: "Database", value: "Oracle 19c" },
-      { label: "Container", value: "Docker Compose" }
-    ],
     // Detailed modal content
     overview:
       "An enterprise-grade management information system designed to demonstrate scalable backend architecture, asynchronous Python performance, and transactional database integrity with Oracle Database in Docker containers.",
@@ -72,8 +58,6 @@ export const projects = [
       "Architected high-throughput asynchronous REST services using FastAPI, tokenized JWT authentication with granular RBAC permissions, and encapsulated the stack in Docker with normalized Oracle relational tables.",
     category: "Enterprise Backend System",
     accent: "from-indigo-500/20 via-purple-500/10 to-transparent",
-    glowColor: "rgba(99, 102, 241, 0.25)",
-    previewType: "dashboard"
   },
   {
     id: "agricultural-expert-system",
@@ -88,19 +72,13 @@ export const projects = [
       "Forward-chaining inference reasoning engine",
       "Comprehensive Cambodian crop disease knowledge base",
       "Multi-factor soil & environmental moisture diagnostics",
-      "Deterministic decision confidence evaluation (94%+)",
+      "Diagnostic confidence scoring",
       "Step-by-step transparent reasoning explanation",
       "Accessible web-based consultation interface"
     ],
     buttons: {
-      github: null, // Repository coming soon
-      viewProject: true
+      github: null // Repository coming soon
     },
-    metrics: [
-      { label: "Reasoning", value: "Forward Chaining" },
-      { label: "Target", value: "Rice & Field Crops" },
-      { label: "Confidence", value: "94.6% Avg" }
-    ],
     // Detailed modal content
     overview:
       "An intelligent diagnostic decision-support platform designed to assist agricultural practitioners in Cambodia. Uses rule-based inference logic to assess crop symptoms, soil characteristics, and environmental conditions to recommend targeted crop care and disease mitigation strategies.",
@@ -110,8 +88,6 @@ export const projects = [
       "Built a forward-chaining inference engine in Python combined with a structured knowledge base, providing transparent, step-by-step diagnostic reasoning and practical recommendations accessible via a clean web interface.",
     category: "Intelligent Decision System",
     accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
-    glowColor: "rgba(16, 185, 129, 0.25)",
-    previewType: "expert"
   },
   {
     id: "coffee-shop-system",
@@ -131,14 +107,8 @@ export const projects = [
       "Modern responsive UI built with Tailwind CSS"
     ],
     buttons: {
-      github: null, // Repository coming soon
-      viewProject: true
+      github: null // Repository coming soon
     },
-    metrics: [
-      { label: "Framework", value: "Laravel 11 / PHP" },
-      { label: "Database", value: "MySQL Relational" },
-      { label: "Design", value: "Tailwind CSS" }
-    ],
     // Detailed modal content
     overview:
       "A full-featured web-based management and Point of Sale (POS) system built for cafe operations. Features a dual-facing architecture: an intuitive cashier ordering counter and a comprehensive administrative dashboard for tracking menu items and inventory.",
@@ -148,7 +118,5 @@ export const projects = [
       "Developed a robust Laravel application backed by MySQL relational tables and styled with Tailwind CSS, enabling instant order placement, automatic inventory decrementing upon checkout, and actionable sales analytics.",
     category: "Web & POS Application",
     accent: "from-amber-500/20 via-orange-500/10 to-transparent",
-    glowColor: "rgba(245, 158, 11, 0.25)",
-    previewType: "pos"
   }
 ];

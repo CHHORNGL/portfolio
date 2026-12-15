@@ -5,33 +5,25 @@ import { skillCategories } from '../data/skills';
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 sm:py-32 relative overflow-hidden bg-black border-t border-white/[0.06]">
-      {/* Background Grid */}
-      <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none -z-10" />
+    <section id="skills" className="border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="mb-10 max-w-2xl sm:mb-12"
+        >
+          <p className="text-sm font-medium text-zinc-400">Technical skills</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Tools I use to build.
+          </h2>
+          <p className="mt-4 text-base leading-7 text-zinc-400">
+            Technologies I’ve studied and used across my projects, grouped by the work they support.
+          </p>
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-14">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="font-mono text-xs text-zinc-400 font-semibold tracking-widest uppercase">
-              // 02. CAPABILITIES
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-1 font-mono tracking-tight">
-              Technical Stack & Ecosystem
-            </h2>
-            <p className="text-sm sm:text-base font-mono text-zinc-400 mt-2 max-w-xl">
-              Languages, frameworks, databases, and developer tools applied in university projects and real software systems.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* 6 Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {skillCategories.map((category, index) => (
             <SkillCard key={category.id} category={category} index={index} />
           ))}

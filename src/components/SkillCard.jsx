@@ -1,26 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Code2,
-  Server,
+  Atom,
   Binary,
-  Smartphone,
-  Database,
-  FileCode,
-  Sparkles,
-  Layers,
   Box,
-  Zap,
-  Workflow,
-  GitBranch,
-  Terminal,
-  Layout,
+  Code2,
   Cpu,
-  Atom
+  Database,
+  FileCode,
+  GitBranch,
+  Layout,
+  Layers,
+  Server,
+  Smartphone,
+  Sparkles,
+  Terminal,
+  Workflow,
+  Zap
 } from 'lucide-react';
-import { Github } from './BrandIcons';
+import { Github as GithubIcon } from './BrandIcons';
 
-const iconMap = {
+const skillIcons = {
   Code2,
   Server,
   Binary,
@@ -33,60 +33,57 @@ const iconMap = {
   Zap,
   Workflow,
   GitBranch,
-  Github,
+  Github: GithubIcon,
   Terminal,
   Layout,
   Cpu,
   Atom
 };
 
+const categoryIcons = {
+  languages: Code2,
+  frontend: Layout,
+  backend: Server,
+  mobile: Smartphone,
+  database: Database,
+  tools: GitBranch
+};
+
 export default function SkillCard({ category, index }) {
+  const CategoryIcon = categoryIcons[category.id] || Cpu;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
+    <motion.article
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group relative p-5 rounded-2xl bg-[#09090D] border border-white/[0.08] hover:border-white/25 transition-all duration-300 shadow-xl flex flex-col justify-between"
+      viewport={{ once: true, margin: '-36px' }}
+      transition={{ duration: 0.4, delay: (index % 3) * 0.05 }}
+      className="rounded-2xl border border-white/[0.08] bg-[#101216] p-5 transition-colors hover:border-white/[0.16] sm:p-6"
     >
-      {/* Category Header */}
-      <div>
-        <div className="flex items-center justify-between mb-2.5 font-mono">
-          <h3 className="text-base font-bold text-white group-hover:text-zinc-200 transition-colors">
-            {category.name}
-          </h3>
-          <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-zinc-400">
-            0{category.skills.length} TECHS
-          </span>
+      <div className="flex items-start gap-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200">
+          <CategoryIcon className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="text-xs text-zinc-400 mb-4 leading-relaxed font-sans">
-          {category.description}
-        </p>
-
-        {/* Skills list / pills */}
-        <div className="flex flex-wrap gap-1.5">
-          {category.skills.map((skill) => {
-            const IconComponent = iconMap[skill.icon] || Code2;
-            return (
-              <div
-                key={skill.name}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.08] hover:border-white/20 transition-all duration-200 font-mono text-xs group/pill"
-              >
-                <IconComponent className="w-3.5 h-3.5 text-zinc-400 group-hover/pill:text-white transition-colors" />
-                <span className="text-zinc-300 group-hover/pill:text-white">
-                  {skill.name}
-                </span>
-              </div>
-            );
-          })}
+        <div className="min-w-0">
+          <h3 className="text-lg font-semibold tracking-tight text-white">{category.name}</h3>
+          <p className="mt-1 text-sm leading-5 text-zinc-400">{category.description}</p>
         </div>
       </div>
 
-      {/* Subtle indicator bar on bottom */}
-      <div className="mt-5 pt-3 border-t border-white/[0.04] flex items-center justify-between text-[10px] text-zinc-500 font-mono">
-        <span>VERIFIED COURSEWORK & SYSTEMS</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white transition-colors"></span>
-      </div>
-    </motion.div>
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${category.name} skills`}>
+        {category.skills.map((skill) => {
+          const Icon = skillIcons[skill.icon] || Code2;
+          return (
+            <li
+              key={skill.name}
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-black/20 px-3 py-2 text-sm text-zinc-300"
+            >
+              <Icon className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+              {skill.name}
+            </li>
+          );
+        })}
+      </ul>
+    </motion.article>
   );
 }

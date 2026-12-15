@@ -126,14 +126,14 @@ export default function GitHubContributionHeatmap() {
       : 'Loading GitHub contribution data.';
 
   return (
-    <section className="py-12 sm:py-16 relative overflow-hidden bg-black">
+    <section className="border-t border-white/[0.06] bg-[#08090B] py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-[#09090D] border border-white/[0.08] p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative"
+          className="relative rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 shadow-xl sm:p-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/[0.06] gap-4 mb-6">
             <div className="flex items-center gap-3">
