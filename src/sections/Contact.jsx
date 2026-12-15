@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, ArrowUpRight, Send, CheckCircle2 } from 'lucide-react';
 import { Linkedin, Facebook, Github } from '../components/BrandIcons';
-import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/personal';
 
 export default function Contact() {
@@ -14,8 +13,7 @@ export default function Contact() {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [draftRequested, setDraftRequested] = useState(false);
   const [error, setError] = useState('');
 
   const contactCards = [
@@ -68,6 +66,7 @@ export default function Contact() {
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setDraftRequested(false);
     if (error) setError('');
   };
 
@@ -79,39 +78,13 @@ export default function Contact() {
       return;
     }
 
-    setIsSubmitting(true);
-
     const subject = encodeURIComponent(formData.subject.trim() || 'Software Inquiry - CHHORNG');
     const body = encodeURIComponent(
       `Hi CHHORNG,\n\n${formData.message.trim()}\n\nBest regards,\n${formData.name.trim()}\n${formData.email.trim()}`
     );
 
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 60,
-          origin: { y: 0.7 },
-          colors: ['#FFFFFF', '#D4D4D4', '#737373', '#38BDF8']
-        });
-      } catch {
-        // Confetti fallback
-      }
-
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-
-      setTimeout(() => setIsSuccess(false), 8000);
-    }, 600);
+    setDraftRequested(true);
   };
 
   return (
@@ -194,24 +167,24 @@ export default function Contact() {
               // DISPATCH CONSOLE
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Send a Direct Message
+              Prepare an Email Draft
             </h3>
             <p className="text-xs text-zinc-400 mt-1">
-              Draft your inquiry below to trigger a direct email dispatch to {contact.email}.
+              This form prepares a draft in your email app. It does not send or store messages.
             </p>
           </div>
 
-          {isSuccess && (
-            <div className="mb-6 p-4 rounded-xl bg-white/[0.04] border border-white/[0.15] text-zinc-200 flex items-center gap-3 text-xs font-mono">
+          {draftRequested && (
+            <div role="status" aria-live="polite" className="mb-6 p-4 rounded-xl bg-white/[0.04] border border-white/[0.15] text-zinc-200 flex items-center gap-3 text-xs font-mono">
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
               <span>
-                Your email client has been prepared with your message to {contact.email}.
+                Your device was asked to open an email draft to {contact.email}. If no email app opened, use the direct email link above.
               </span>
             </div>
           )}
 
           {error && (
-            <div className="mb-6 p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-mono">
+            <div role="alert" className="mb-6 p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-mono">
               {error}
             </div>
           )}
@@ -296,11 +269,10 @@ export default function Contact() {
 
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-xs font-mono font-semibold hover:bg-zinc-200 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black text-xs font-mono font-semibold hover:bg-zinc-200 transition-colors shadow-sm cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>{isSubmitting ? 'DISPATCHING...' : 'DISPATCH MESSAGE'}</span>
+              <span>PREPARE EMAIL DRAFT</span>
             </button>
           </form>
         </motion.div>

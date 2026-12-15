@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Github } from './BrandIcons';
 
-// Verified real fallback contribution records from GitHub API for user CHHORNGL
-const REAL_KNOWN_CONTRIBUTIONS = {
+// Locally retained dated records are shown only as a partial fallback.
+const KNOWN_CONTRIBUTIONS = {
   '2026-01-08': { count: 3, level: 4 },
   '2026-06-01': { count: 3, level: 4 },
   '2026-06-07': { count: 3, level: 4 },
@@ -27,74 +27,103 @@ const REAL_KNOWN_CONTRIBUTIONS = {
   '2025-12-05': { count: 1, level: 1 }
 };
 
+const formatLocalDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+function getFallbackDays() {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+
+  return Array.from({ length: 364 }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - (363 - index));
+    const dateKey = formatLocalDate(date);
+    const known = KNOWN_CONTRIBUTIONS[dateKey];
+
+    return {
+      date: dateKey,
+      count: known?.count ?? null,
+      level: known?.level ?? null
+    };
+  });
+}
+
 export default function GitHubContributionHeatmap() {
   const [contributionsData, setContributionsData] = useState(null);
-  const [totalCount, setTotalCount] = useState(43); // Real verified total
+  const [dataStatus, setDataStatus] = useState('loading');
   const [hoveredDay, setHoveredDay] = useState(null);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
+
     async function fetchLiveContributions() {
       try {
-        const res = await fetch('https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last');
-        if (res.ok) {
-          const json = await res.json();
-          if (isMounted && json && json.contributions) {
-            setContributionsData(json.contributions);
-            if (json.total && (json.total.lastYear || json.total['2026'])) {
-              setTotalCount(json.total.lastYear || 43);
-            }
-          }
+        const response = await fetch(
+          'https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last',
+          { signal: controller.signal }
+        );
+        if (!response.ok) throw new Error('Contribution request failed');
+
+        const json = await response.json();
+        if (!Array.isArray(json?.contributions) || json.contributions.length === 0) {
+          throw new Error('Contribution response was empty');
         }
-      } catch {
-        // Fallback to verified local baseline if offline or rate limited
+
+        const days = json.contributions
+          .filter((day) => day && typeof day.date === 'string')
+          .map((day) => ({
+            date: day.date,
+            count: day.count != null && Number.isFinite(Number(day.count)) ? Number(day.count) : null,
+            level: day.level != null && Number.isFinite(Number(day.level)) ? Number(day.level) : null
+          }));
+
+        if (days.length === 0) throw new Error('Contribution response was invalid');
+        setContributionsData(days);
+        setDataStatus('live');
+      } catch (error) {
+        if (error.name !== 'AbortError') setDataStatus('fallback');
       }
     }
+
     fetchLiveContributions();
-    return () => {
-      isMounted = false;
-    };
+    return () => controller.abort();
   }, []);
 
-  // Build grid of weeks (52 weeks x 7 days)
+  const days = useMemo(
+    () => contributionsData || (dataStatus === 'fallback' ? getFallbackDays() : []),
+    [contributionsData, dataStatus]
+  );
   const weeks = useMemo(() => {
-    if (contributionsData && contributionsData.length > 0) {
-      const grouped = [];
-      for (let i = 0; i < contributionsData.length; i += 7) {
-        grouped.push(contributionsData.slice(i, i + 7));
-      }
-      return grouped;
-    }
-
-    const days = [];
-    const today = new Date();
-    for (let i = 363; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      const dateStr = d.toISOString().split('T')[0];
-      const known = REAL_KNOWN_CONTRIBUTIONS[dateStr];
-      days.push({
-        date: dateStr,
-        count: known ? known.count : 0,
-        level: known ? known.level : 0
-      });
-    }
-
     const grouped = [];
-    for (let i = 0; i < days.length; i += 7) {
-      grouped.push(days.slice(i, i + 7));
+    for (let index = 0; index < days.length; index += 7) {
+      grouped.push(days.slice(index, index + 7));
     }
     return grouped;
-  }, [contributionsData]);
+  }, [days]);
 
-  // Clean monochrome level styling
+  const totalCount = useMemo(
+    () => days.reduce((total, day) => total + (day.count ?? 0), 0),
+    [days]
+  );
+
   const levelColors = [
-    'bg-white/[0.03] border-white/[0.04]', // Level 0
-    'bg-neutral-800 border-neutral-700', // Level 1
-    'bg-neutral-600 border-neutral-500', // Level 2
-    'bg-neutral-300 border-neutral-200', // Level 3
-    'bg-white border-white' // Level 4
+    'bg-white/[0.03] border-white/[0.04]',
+    'bg-neutral-800 border-neutral-700',
+    'bg-neutral-600 border-neutral-500',
+    'bg-neutral-300 border-neutral-200',
+    'bg-white border-white'
   ];
+  const isFallback = dataStatus === 'fallback';
+  const statusLabel = dataStatus === 'live' ? 'LIVE API DATA' : isFallback ? 'PARTIAL FALLBACK' : 'LOADING';
+  const summary = dataStatus === 'live'
+    ? `${totalCount} GitHub contributions in the returned period. Live API data.`
+    : isFallback
+      ? `${totalCount} contributions in the locally retained records shown. Other dates are unknown, not zero.`
+      : 'Loading GitHub contribution data.';
 
   return (
     <section className="py-12 sm:py-16 relative overflow-hidden bg-black">
@@ -106,29 +135,26 @@ export default function GitHubContributionHeatmap() {
           transition={{ duration: 0.5 }}
           className="rounded-2xl bg-[#09090D] border border-white/[0.08] p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative"
         >
-          {/* Header Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/[0.06] gap-4 mb-6">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-white shrink-0">
                 <Github className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base sm:text-lg font-bold text-white font-mono">
                     GitHub Activity Matrix
                   </h3>
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    <CheckCircle2 className="w-3 h-3" /> Real Data
+                  <span className="text-[10px] font-mono text-zinc-300 bg-white/[0.05] px-2 py-0.5 rounded-full border border-white/[0.1]">
+                    {statusLabel}
                   </span>
                 </div>
                 <p className="text-xs font-mono text-zinc-400 mt-0.5">
-                  Verified activity for{' '}
-                  <span className="text-white font-semibold">@CHHORNGL</span>
+                  Contribution activity for <span className="text-white font-semibold">@CHHORNGL</span>
                 </p>
               </div>
             </div>
 
-            {/* Direct Profile CTA */}
             <a
               href="https://github.com/CHHORNGL"
               target="_blank"
@@ -140,22 +166,24 @@ export default function GitHubContributionHeatmap() {
             </a>
           </div>
 
-          {/* Heatmap Grid Container */}
-          <div className="overflow-x-auto pb-2 no-scrollbar relative">
+          <p className="sr-only" aria-live="polite">{summary}</p>
+          <div className="overflow-x-auto pb-2 relative" aria-hidden="true">
             <div className="min-w-[720px]">
-              {/* Day Squares Grid (52 cols x 7 rows) */}
               <div className="flex gap-[3px] sm:gap-1">
-                {weeks.map((week, wIndex) => (
-                  <div key={wIndex} className="flex flex-col gap-[3px] sm:gap-1">
+                {weeks.map((week, weekIndex) => (
+                  <div key={weekIndex} className="flex flex-col gap-[3px] sm:gap-1">
                     {week.map((day) => {
-                      const level = Math.min(Math.max(day.level || 0, 0), 4);
-                      const colorClass = levelColors[level];
+                      const level = day.level == null ? null : Math.min(Math.max(day.level, 0), 4);
+                      const colorClass = level == null
+                        ? 'bg-white/[0.01] border-dashed border-white/[0.08]'
+                        : levelColors[level];
+
                       return (
                         <div
                           key={day.date}
                           onMouseEnter={() => setHoveredDay(day)}
                           onMouseLeave={() => setHoveredDay(null)}
-                          className={`w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 cursor-pointer ${colorClass}`}
+                          className={`w-[10px] h-[10px] sm:w-3 sm:h-3 rounded-[2px] border transition-transform hover:scale-125 ${colorClass}`}
                         />
                       );
                     })}
@@ -165,29 +193,38 @@ export default function GitHubContributionHeatmap() {
             </div>
           </div>
 
-          {/* Footer Bar: Tooltip Info & Legend */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-4 mt-2 border-t border-white/[0.06] text-xs text-zinc-400 font-mono gap-3">
-            {/* Live Hover Day Status */}
-            <div>
+            <div aria-live="polite">
               {hoveredDay ? (
                 <span className="text-zinc-200">
-                  <strong className="text-white">{hoveredDay.count}</strong> contribution{hoveredDay.count !== 1 ? 's' : ''} on {hoveredDay.date}
+                  {hoveredDay.count == null
+                    ? `No cached data for ${hoveredDay.date}`
+                    : <><strong className="text-white">{hoveredDay.count}</strong> contribution{hoveredDay.count !== 1 ? 's' : ''} on {hoveredDay.date}</>}
                 </span>
               ) : (
                 <span className="text-zinc-500">
-                  {totalCount} verified contributions on GitHub (Hover square to inspect)
+                  {dataStatus === 'loading'
+                    ? 'Loading GitHub activity…'
+                    : isFallback
+                      ? `${totalCount} contributions in partial local records; other dates are unknown.`
+                      : `${totalCount} contributions in the returned period (hover a square to inspect).`}
                 </span>
               )}
             </div>
 
-            {/* Heatmap Legend */}
-            <div className="flex items-center gap-1.5 self-end sm:self-auto">
+            <div className="flex items-center gap-1.5 self-end sm:self-auto" aria-hidden="true">
               <span className="text-[10px] text-zinc-500">Less</span>
               <div className="w-2.5 h-2.5 rounded-[2px] bg-white/[0.03] border border-white/[0.04]" />
               <div className="w-2.5 h-2.5 rounded-[2px] bg-neutral-800 border border-neutral-700" />
               <div className="w-2.5 h-2.5 rounded-[2px] bg-neutral-600 border border-neutral-500" />
               <div className="w-2.5 h-2.5 rounded-[2px] bg-neutral-300 border border-neutral-200" />
               <div className="w-2.5 h-2.5 rounded-[2px] bg-white border border-white" />
+              {isFallback && (
+                <>
+                  <span className="w-2.5 h-2.5 rounded-[2px] border border-dashed border-white/30" />
+                  <span className="text-[10px] text-zinc-500">Unknown</span>
+                </>
+              )}
               <span className="text-[10px] text-zinc-500">More</span>
             </div>
           </div>

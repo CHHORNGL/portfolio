@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Layers, Smartphone, Server, Cpu, Coffee } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
@@ -16,6 +16,7 @@ const filterCategories = [
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
+  const closeProject = useCallback(() => setSelectedProject(null), []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'all') return projects;
@@ -109,7 +110,7 @@ export default function Projects() {
       <ProjectModal
         project={selectedProject}
         isOpen={Boolean(selectedProject)}
-        onClose={() => setSelectedProject(null)}
+        onClose={closeProject}
       />
     </section>
   );

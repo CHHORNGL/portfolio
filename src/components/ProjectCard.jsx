@@ -28,8 +28,7 @@ export default function ProjectCard({ project, index, onSelect }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      onClick={() => onSelect(project)}
-      className="group relative rounded-2xl bg-[#09090D] border border-white/[0.08] hover:border-white/[0.22] transition-all duration-300 shadow-xl flex flex-col justify-between overflow-hidden cursor-pointer"
+      className="group relative rounded-2xl bg-[#09090D] border border-white/[0.08] hover:border-white/[0.22] transition-all duration-300 shadow-xl flex flex-col justify-between overflow-hidden"
     >
       {/* Top 1px Accent Highlight */}
       <div
@@ -47,7 +46,7 @@ export default function ProjectCard({ project, index, onSelect }) {
           {/* 01: Flutter Shoes Shopping App Mockup                     */}
           {/* ========================================================= */}
           {isShoes && (
-            <div className="mx-auto w-[270px] sm:w-[285px] rounded-2xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
+            <div className="mx-auto w-full max-w-[270px] sm:max-w-[285px] rounded-2xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
               {/* Phone Status Bar */}
               <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono pb-2 border-b border-white/[0.06]">
                 <span className="font-semibold text-zinc-300">9:41</span>
@@ -122,10 +121,11 @@ export default function ProjectCard({ project, index, onSelect }) {
 
                 {/* Color Selector & Sizes */}
                 <div className="flex items-center justify-between mt-2.5 pt-1.5 border-t border-white/[0.06]">
-                  <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setShoeColor('mono')}
+                      aria-pressed={shoeColor === 'mono'}
                       className={`w-3.5 h-3.5 rounded-full bg-white transition-transform ${
                         shoeColor === 'mono' ? 'ring-2 ring-zinc-400 scale-110' : 'opacity-60'
                       }`}
@@ -134,6 +134,7 @@ export default function ProjectCard({ project, index, onSelect }) {
                     <button
                       type="button"
                       onClick={() => setShoeColor('light')}
+                      aria-pressed={shoeColor === 'light'}
                       className={`w-3.5 h-3.5 rounded-full bg-zinc-400 transition-transform ${
                         shoeColor === 'light' ? 'ring-2 ring-white scale-110' : 'opacity-60'
                       }`}
@@ -142,6 +143,7 @@ export default function ProjectCard({ project, index, onSelect }) {
                     <button
                       type="button"
                       onClick={() => setShoeColor('dark')}
+                      aria-pressed={shoeColor === 'dark'}
                       className={`w-3.5 h-3.5 rounded-full bg-zinc-700 transition-transform ${
                         shoeColor === 'dark' ? 'ring-2 ring-white scale-110' : 'opacity-60'
                       }`}
@@ -149,12 +151,13 @@ export default function ProjectCard({ project, index, onSelect }) {
                     />
                   </div>
 
-                  <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex gap-1">
                     {['41', '42', '43'].map((size) => (
                       <button
                         key={size}
                         type="button"
                         onClick={() => setShoeSize(size)}
+                        aria-pressed={shoeSize === size}
                         className={`text-[9px] px-2 py-0.5 rounded transition-all font-mono ${
                           shoeSize === size
                             ? 'bg-white text-black font-bold'
@@ -174,7 +177,7 @@ export default function ProjectCard({ project, index, onSelect }) {
           {/* 02: Management Information System (MIS) Mockup            */}
           {/* ========================================================= */}
           {isMIS && (
-            <div className="mx-auto w-[290px] sm:w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
+            <div className="mx-auto w-full max-w-[290px] sm:max-w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
               <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-1.5 text-zinc-300 font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5 text-white" />
@@ -240,7 +243,7 @@ export default function ProjectCard({ project, index, onSelect }) {
           {/* 03: Integrated Agricultural Expert System Mockup          */}
           {/* ========================================================= */}
           {isAgri && (
-            <div className="mx-auto w-[290px] sm:w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
+            <div className="mx-auto w-full max-w-[290px] sm:max-w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
               <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-1.5 text-zinc-300 font-semibold">
                   <Sprout className="w-3.5 h-3.5 text-white" />
@@ -285,7 +288,7 @@ export default function ProjectCard({ project, index, onSelect }) {
           {/* 04: Laravel Coffee Shop POS System Mockup                 */}
           {/* ========================================================= */}
           {isCoffee && (
-            <div className="mx-auto w-[290px] sm:w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
+            <div className="mx-auto w-full max-w-[290px] sm:max-w-[325px] rounded-xl bg-[#0E0E12] border border-white/[0.12] p-3.5 shadow-2xl backdrop-blur-md">
               <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono pb-2 border-b border-white/[0.06]">
                 <div className="flex items-center gap-1.5 text-zinc-300 font-semibold">
                   <Coffee className="w-3.5 h-3.5 text-white" />
@@ -376,7 +379,6 @@ export default function ProjectCard({ project, index, onSelect }) {
         {/* Buttons / Actions */}
         <div
           className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 font-mono"
-          onClick={(e) => e.stopPropagation()}
         >
           <div className="flex flex-wrap items-center gap-2">
             {project.buttons.github ? (
@@ -401,6 +403,7 @@ export default function ProjectCard({ project, index, onSelect }) {
               <button
                 type="button"
                 onClick={() => onSelect(project)}
+                aria-haspopup="dialog"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer shadow-sm"
               >
                 <span>Architecture</span>
@@ -412,8 +415,9 @@ export default function ProjectCard({ project, index, onSelect }) {
           <button
             type="button"
             onClick={() => onSelect(project)}
+            aria-haspopup="dialog"
             className="p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-white/[0.06] transition-colors"
-            aria-label="View project details"
+            aria-label={`View details for ${project.title}`}
           >
             <ChevronRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
           </button>
