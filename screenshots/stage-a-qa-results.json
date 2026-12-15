@@ -1,0 +1,397 @@
+{
+  "baseUrl": "http://127.0.0.1:5173/",
+  "viewports": [
+    {
+      "name": "wide-desktop",
+      "width": 1920,
+      "documentWidth": 1920,
+      "bodyWidth": 1920,
+      "illustrationLoaded": true,
+      "illustrationNaturalWidth": 1448,
+      "profileLoaded": true,
+      "projectImmediatelyAfterHero": true,
+      "dock": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0,
+        "width": 0
+      },
+      "dockVisible": false,
+      "brokenAnchors": [],
+      "horizontalOverflow": false,
+      "dockWithinViewport": true
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "illustrationLoaded": true,
+      "illustrationNaturalWidth": 1448,
+      "profileLoaded": true,
+      "projectImmediatelyAfterHero": true,
+      "dock": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0,
+        "width": 0
+      },
+      "dockVisible": false,
+      "brokenAnchors": [],
+      "horizontalOverflow": false,
+      "dockWithinViewport": true
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "illustrationLoaded": true,
+      "illustrationNaturalWidth": 1448,
+      "profileLoaded": true,
+      "projectImmediatelyAfterHero": true,
+      "dock": {
+        "left": 238,
+        "right": 530,
+        "top": 966,
+        "bottom": 1014,
+        "width": 292
+      },
+      "dockVisible": true,
+      "brokenAnchors": [],
+      "horizontalOverflow": false,
+      "dockWithinViewport": true
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "illustrationLoaded": true,
+      "illustrationNaturalWidth": 1448,
+      "profileLoaded": true,
+      "projectImmediatelyAfterHero": true,
+      "dock": {
+        "left": 63,
+        "right": 327,
+        "top": 787,
+        "bottom": 834,
+        "width": 264
+      },
+      "dockVisible": true,
+      "brokenAnchors": [],
+      "horizontalOverflow": false,
+      "dockWithinViewport": true
+    },
+    {
+      "name": "small-mobile",
+      "width": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "illustrationLoaded": true,
+      "illustrationNaturalWidth": 1448,
+      "profileLoaded": true,
+      "projectImmediatelyAfterHero": true,
+      "dock": {
+        "left": 28,
+        "right": 292,
+        "top": 511,
+        "bottom": 558,
+        "width": 264
+      },
+      "dockVisible": true,
+      "brokenAnchors": [],
+      "horizontalOverflow": false,
+      "dockWithinViewport": true
+    }
+  ],
+  "interactionChecks": [
+    {
+      "name": "wide-desktop: no horizontal overflow",
+      "passed": true,
+      "detail": "body=1920, document=1920, viewport=1920"
+    },
+    {
+      "name": "wide-desktop: hero art and portrait loaded",
+      "passed": true,
+      "detail": "hero=1448, portrait=true"
+    },
+    {
+      "name": "wide-desktop: Projects follows hero and anchors resolve",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "passed": true,
+      "detail": "body=1440, document=1440, viewport=1440"
+    },
+    {
+      "name": "desktop: hero art and portrait loaded",
+      "passed": true,
+      "detail": "hero=1448, portrait=true"
+    },
+    {
+      "name": "desktop: Projects follows hero and anchors resolve",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "tablet: no horizontal overflow",
+      "passed": true,
+      "detail": "body=768, document=768, viewport=768"
+    },
+    {
+      "name": "tablet: hero art and portrait loaded",
+      "passed": true,
+      "detail": "hero=1448, portrait=true"
+    },
+    {
+      "name": "tablet: Projects follows hero and anchors resolve",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "tablet: bottom dock fits viewport",
+      "passed": true,
+      "detail": "{\"left\":238,\"right\":530,\"top\":966,\"bottom\":1014,\"width\":292}"
+    },
+    {
+      "name": "tablet: mobile menu opens and closes with Escape",
+      "passed": true,
+      "detail": "opened=true, closed=true"
+    },
+    {
+      "name": "mobile: no horizontal overflow",
+      "passed": true,
+      "detail": "body=390, document=390, viewport=390"
+    },
+    {
+      "name": "mobile: hero art and portrait loaded",
+      "passed": true,
+      "detail": "hero=1448, portrait=true"
+    },
+    {
+      "name": "mobile: Projects follows hero and anchors resolve",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: bottom dock fits viewport",
+      "passed": true,
+      "detail": "{\"left\":63,\"right\":327,\"top\":787,\"bottom\":834,\"width\":264}"
+    },
+    {
+      "name": "mobile: mobile menu opens and closes with Escape",
+      "passed": true,
+      "detail": "opened=true, closed=true"
+    },
+    {
+      "name": "small-mobile: no horizontal overflow",
+      "passed": true,
+      "detail": "body=320, document=320, viewport=320"
+    },
+    {
+      "name": "small-mobile: hero art and portrait loaded",
+      "passed": true,
+      "detail": "hero=1448, portrait=true"
+    },
+    {
+      "name": "small-mobile: Projects follows hero and anchors resolve",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "small-mobile: bottom dock fits viewport",
+      "passed": true,
+      "detail": "{\"left\":28,\"right\":292,\"top\":511,\"bottom\":558,\"width\":264}"
+    },
+    {
+      "name": "small-mobile: mobile menu opens and closes with Escape",
+      "passed": true,
+      "detail": "opened=true, closed=true"
+    },
+    {
+      "name": "project category filter works",
+      "passed": true,
+      "detail": "Mobile filter rendered 1 project(s)"
+    },
+    {
+      "name": "project details modal opens, receives focus, and closes with Escape",
+      "passed": true,
+      "detail": "focus returned to close control=true"
+    },
+    {
+      "name": "contact controls validate fields and retain direct email link",
+      "passed": true,
+      "detail": "{\"formFields\":[\"name\",\"email\",\"message\"],\"contactLinksPresent\":true,\"emailValidation\":{\"invalidRejected\":true,\"validAccepted\":true}}"
+    },
+    {
+      "name": "dark/light theme toggles and persists",
+      "passed": true,
+      "detail": "changed=true, persisted=true"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "viewport": "wide-desktop",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "wide-desktop",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "wide-desktop",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "desktop",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "desktop",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "tablet",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "tablet",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "interaction",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "interaction",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "interaction",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "interaction",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "interaction",
+      "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    }
+  ],
+  "pageErrors": [],
+  "requestFailures": [
+    {
+      "viewport": "wide-desktop",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "wide-desktop",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "wide-desktop",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "desktop",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "desktop",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "desktop",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "tablet",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "tablet",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "tablet",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "mobile",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "viewport": "small-mobile",
+      "url": "https://github-contributions-api.jogruber.de/v4/CHHORNGL?y=last",
+      "error": "net::ERR_NETWORK_ACCESS_DENIED"
+    }
+  ],
+  "summary": {
+    "checksPassed": 25,
+    "checksFailed": 0,
+    "viewportOverflows": [],
+    "consoleErrorCount": 18,
+    "pageErrorCount": 0,
+    "requestFailureCount": 15
+  }
+}

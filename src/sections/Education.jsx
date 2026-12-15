@@ -7,8 +7,8 @@ export default function Education() {
   const { education } = personalInfo;
 
   return (
-    <section id="education" className="border-t border-white/[0.06] bg-[#08090B] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <section id="education" className="content-section education-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,8 +16,8 @@ export default function Education() {
           transition={{ duration: 0.4 }}
           className="mb-10 max-w-2xl sm:mb-12"
         >
-          <p className="text-sm font-medium text-zinc-400">Education</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="eyebrow">Education</p>
+          <h2 className="section-title">
             Foundations in technology.
           </h2>
         </motion.div>
@@ -27,7 +27,7 @@ export default function Education() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-8"
+          className="education-record rounded-[1.5rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-8"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="flex items-start gap-4">

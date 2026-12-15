@@ -1,22 +1,28 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/personal';
+import profileImg from '../assets/profile.png';
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-white/[0.06] bg-[#08090B] py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-12 md:gap-12 lg:px-12">
+    <section id="about" className="content-section about-section">
+      <div className="site-container about-layout">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="md:col-span-4"
+          className="about-photo-wrap"
         >
-          <p className="text-sm font-medium text-zinc-400">About me</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Learning by building.
-          </h2>
+          <img
+            src={profileImg}
+            alt={`Professional portrait of ${personalInfo.fullName}`}
+            width="1024"
+            height="1536"
+            loading="lazy"
+            className="about-photo"
+          />
+          <span className="about-photo-caption">{personalInfo.locationDetails} · {personalInfo.academicYear}</span>
         </motion.div>
 
         <motion.div
@@ -24,13 +30,17 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.05 }}
-          className="space-y-5 md:col-span-8"
+          className="about-copy"
         >
-          {personalInfo.aboutParagraphs.map((paragraph) => (
-            <p key={paragraph} className="max-w-3xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-              {paragraph}
-            </p>
-          ))}
+          <p className="eyebrow">A little about me</p>
+          <h2 className="section-title">Learning by building.</h2>
+          <div className="about-prose">
+            {personalInfo.aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div className="about-facts">
+            <div><span>Currently</span><strong>{personalInfo.academicYear} · {personalInfo.university}</strong></div>
+            <div><span>Based in</span><strong>{personalInfo.locationDetails}</strong></div>
+          </div>
         </motion.div>
       </div>
     </section>

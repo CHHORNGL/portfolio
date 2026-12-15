@@ -26,8 +26,8 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="relative border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <section id="projects" className="content-section projects-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -35,11 +35,11 @@ export default function Projects() {
           transition={{ duration: 0.45 }}
           className="mb-10 max-w-2xl sm:mb-12"
         >
-          <p className="text-sm font-medium text-zinc-400">Selected work</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="eyebrow">Selected projects</p>
+          <h2 className="section-title">
             Projects built to solve real problems.
           </h2>
-          <p className="mt-4 text-base leading-7 text-zinc-400">
+          <p className="section-intro">
             A selection of mobile, backend, AI, and web projects. Open a project for its context, contribution, and source link when available.
           </p>
         </motion.div>

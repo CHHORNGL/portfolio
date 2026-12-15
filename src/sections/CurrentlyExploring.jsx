@@ -7,8 +7,8 @@ const icons = { Layers, Smartphone, Cpu, GitBranch };
 
 export default function CurrentlyExploring() {
   return (
-    <section className="border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <section className="content-section exploring-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,8 +16,8 @@ export default function CurrentlyExploring() {
           transition={{ duration: 0.4 }}
           className="mb-9 max-w-xl"
         >
-          <p className="text-sm font-medium text-zinc-400">In progress</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <p className="eyebrow">Current learning</p>
+          <h2 className="section-title">
             What I’m exploring.
           </h2>
         </motion.div>

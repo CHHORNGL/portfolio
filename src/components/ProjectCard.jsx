@@ -1,17 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Github } from './BrandIcons';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectCard({ project, index, onSelect }) {
+  const updateSpotlight = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+  };
+
   return (
     <motion.article
+      onPointerMove={updateSpotlight}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-48px' }}
       transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
-      className="group flex h-full flex-col rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-3 transition-colors duration-300 hover:border-white/[0.18] sm:p-4"
+      className="project-card group relative flex h-full flex-col rounded-[1.5rem] border border-white/[0.08] bg-[#101216] p-3 transition-colors duration-300 hover:border-white/[0.18] sm:p-4"
     >
       <ProjectVisual project={project} />
 
@@ -20,7 +27,7 @@ export default function ProjectCard({ project, index, onSelect }) {
           <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
             {project.category}
           </span>
-          <span className="text-xs text-zinc-600">{project.number}</span>
+          <span className="eyebrow-number">{project.number}</span>
         </div>
 
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -31,17 +38,8 @@ export default function ProjectCard({ project, index, onSelect }) {
           {project.description}
         </p>
 
-        <ul className="mt-5 space-y-2.5">
-          {project.features.slice(0, 3).map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5 text-sm leading-5 text-zinc-300">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.technologies.map((technology) => (
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+          {project.technologies.slice(0, 4).map((technology) => (
             <span
               key={technology}
               className="rounded-full border border-white/[0.08] bg-black/20 px-2.5 py-1 text-xs text-zinc-400"
@@ -49,6 +47,9 @@ export default function ProjectCard({ project, index, onSelect }) {
               {technology}
             </span>
           ))}
+          {project.technologies.length > 4 && (
+            <span className="rounded-full border border-white/[0.08] bg-black/20 px-2.5 py-1 text-xs text-zinc-400">+{project.technologies.length - 4}</span>
+          )}
         </div>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">

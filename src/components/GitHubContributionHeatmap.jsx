@@ -126,8 +126,8 @@ export default function GitHubContributionHeatmap() {
       : 'Loading GitHub contribution data.';
 
   return (
-    <section className="border-t border-white/[0.06] bg-[#08090B] py-14 sm:py-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section className="content-section github-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

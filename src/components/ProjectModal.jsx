@@ -78,7 +78,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.22 }}
-            className="relative my-auto max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[1.75rem] border border-white/10 bg-[#111318] p-5 text-white shadow-[0_32px_100px_rgba(0,0,0,0.65)] sm:p-8"
+            className="project-modal-panel relative my-auto max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[1.75rem] border border-white/10 bg-[#111318] p-5 text-white shadow-[0_32px_100px_rgba(0,0,0,0.65)] sm:p-8"
           >
             <button
               ref={closeButtonRef}

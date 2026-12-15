@@ -41,8 +41,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <section id="contact" className="content-section contact-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -50,23 +50,23 @@ export default function Contact() {
           transition={{ duration: 0.45 }}
           className="mb-10 max-w-2xl sm:mb-12"
         >
-          <p className="text-sm font-medium text-zinc-400">Contact</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="eyebrow">Contact</p>
+          <h2 className="section-title">
             Let’s start a conversation.
           </h2>
-          <p className="mt-4 text-base leading-7 text-zinc-400">
+          <p className="section-intro">
             {contact.description}
           </p>
         </motion.div>
 
-        <div className="grid gap-5 lg:grid-cols-5 lg:gap-6">
+        <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-5 lg:gap-6">
           <motion.aside
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
             aria-label="Contact links"
-            className="rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-2"
+            className="min-w-0 rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-2"
           >
             <p className="text-sm font-medium text-zinc-400">Best way to reach me</p>
             <a
@@ -104,7 +104,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.05 }}
-            className="rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-3"
+            className="min-w-0 rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-3"
           >
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-white">Prepare an email draft</h3>

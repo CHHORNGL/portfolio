@@ -5,8 +5,8 @@ import { skillCategories } from '../data/skills';
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-t border-white/[0.06] bg-[#090A0C] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+    <section id="skills" className="content-section skills-section">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -14,11 +14,11 @@ export default function Skills() {
           transition={{ duration: 0.45 }}
           className="mb-10 max-w-2xl sm:mb-12"
         >
-          <p className="text-sm font-medium text-zinc-400">Technical skills</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="eyebrow">Technical skills</p>
+          <h2 className="section-title">
             Tools I use to build.
           </h2>
-          <p className="mt-4 text-base leading-7 text-zinc-400">
+          <p className="section-intro">
             Technologies I’ve studied and used across my projects, grouped by the work they support.
           </p>
         </motion.div>

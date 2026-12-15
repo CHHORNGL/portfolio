@@ -9,8 +9,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#08090B]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-7 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between lg:px-12">
+    <footer className="site-footer">
+      <div className="site-container footer-inner">
         <p>
           <span className="font-medium text-zinc-300">{personalInfo.displayName}</span>
           <span className="mx-2 text-zinc-700">·</span>
