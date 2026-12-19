@@ -5,6 +5,8 @@ import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const baseUrl = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/';
+const output = process.env.PORTFOLIO_QA_DIR || path.join(root, 'screenshots');
+await fs.mkdir(output, { recursive: true });
 const report = { baseUrl, checks: [], externalRequests: [], errors: [] };
 const check = (name, passed, detail = '') => report.checks.push({ name, passed: Boolean(passed), detail });
 const browser = await chromium.launch({ headless: true });
@@ -45,7 +47,7 @@ const seo = await page.evaluate(() => {
 });
 check('page metadata and Person JSON-LD are complete', seo.title.includes('Chea Cheavchhorng') && seo.description.length > 80 && seo.ogTitle === seo.title && seo.twitterCard === 'summary_large_image' && seo.person['@type'] === 'Person' && seo.person.name === 'Chea Cheavchhorng', JSON.stringify(seo));
 check('approved fonts load locally with no Google Fonts request', Object.values(seo.localFonts).every(Boolean) && !report.externalRequests.some((url) => url.includes('fonts.googleapis.com') || url.includes('fonts.gstatic.com')), JSON.stringify(seo.localFonts));
-check('responsive WebP hero renders with a descriptive alt', seo.images.some((image) => image.src.endsWith('.webp') && image.width >= 900 && image.alt.length > 25), JSON.stringify(seo.images));
+check('responsive WebP hero renders with a descriptive alt', seo.images.some((image) => image.src.includes('hero-developer') && image.src.endsWith('.webp') && image.width >= 530 && image.alt.length > 25), JSON.stringify(seo.images));
 check('below-fold portrait uses native lazy loading', seo.images.some((image) => image.alt.includes('portrait') && image.loading === 'lazy'), JSON.stringify(seo.images));
 const socialImageResponse = await context.request.get(new URL('/og-portfolio.png', baseUrl).href);
 check('Open Graph share image is served', socialImageResponse.ok() && (await socialImageResponse.body()).byteLength > 100_000, `status=${socialImageResponse.status()}`);
@@ -102,24 +104,24 @@ check('production-domain config injects canonical and absolute social URLs and s
 report.screenshots = [];
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 await page.mouse.move(0, 0);
-await page.screenshot({ path: path.join(root, 'screenshots/stage-c-dark-desktop.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
+await page.screenshot({ path: path.join(output, 'stage-c-dark-desktop.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
 report.screenshots.push('stage-c-dark-desktop.png');
 await page.getByRole('button', { name: 'Switch to light theme' }).click();
 await page.waitForTimeout(150);
-await page.screenshot({ path: path.join(root, 'screenshots/stage-c-light-desktop.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
+await page.screenshot({ path: path.join(output, 'stage-c-light-desktop.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
 report.screenshots.push('stage-c-light-desktop.png');
 await page.setViewportSize({ width: 390, height: 844 });
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 await page.mouse.move(0, 0);
-await page.screenshot({ path: path.join(root, 'screenshots/stage-c-light-mobile.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
+await page.screenshot({ path: path.join(output, 'stage-c-light-mobile.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
 report.screenshots.push('stage-c-light-mobile.png');
 await page.getByRole('button', { name: 'Switch to dark theme' }).click();
 await page.waitForTimeout(150);
-await page.screenshot({ path: path.join(root, 'screenshots/stage-c-dark-mobile.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
+await page.screenshot({ path: path.join(output, 'stage-c-dark-mobile.png'), animations: 'disabled', style: '.nav-tooltip{opacity:0!important}' });
 report.screenshots.push('stage-c-dark-mobile.png');
 
 await browser.close();
 report.summary = { passed: report.checks.filter((item) => item.passed).length, failed: report.checks.filter((item) => !item.passed).length, runtimeErrors: report.errors.length };
-await fs.writeFile(path.join(root, 'screenshots/stage-c-qa-results.json'), JSON.stringify(report, null, 2));
+await fs.writeFile(path.join(output, 'stage-c-qa-results.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 if (report.summary.failed || report.summary.runtimeErrors) process.exitCode = 1;

@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
-const screenshotsDir = path.join(rootDir, 'screenshots');
+const screenshotsDir = process.env.PORTFOLIO_QA_DIR || path.join(rootDir, 'screenshots');
 const baseUrl = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/';
 const viewports = [
   { name: 'desktop', width: 1920, height: 1080, captureFullPage: true },
@@ -108,10 +108,7 @@ for (const viewport of viewports) {
       })(),
       mobileMenuButtonVisible: Boolean(document.querySelector('button[aria-controls="mobile-navigation"]')?.getClientRects().length),
       heatmapScrollContainerPresent: Boolean(document.querySelector('.overflow-x-auto .min-w-\\[720px\\]')),
-      particleCanvas: (() => {
-        const canvas = document.querySelector('.interactive-background');
-        return canvas ? { width: canvas.width, height: canvas.height } : null;
-      })()
+      circuitTraces: document.querySelectorAll('.circuit-wire').length
     };
   });
 
@@ -151,15 +148,7 @@ const desktop = await openPage(viewports[0]);
 
 const illustration = desktop.locator('#home .hero-art');
 check('developer illustration is visible at desktop', await illustration.isVisible());
-check('Cambodia local time and animated binary layer are present', await desktop.locator('#home time').count() === 1 && await desktop.locator('.interactive-binary').count() === 1);
-
-const atmosphere = desktop.locator('.interactive-atmosphere');
-const pointerBefore = await atmosphere.evaluate((element) => getComputedStyle(element).getPropertyValue('--pointer-x').trim());
-const homeRect = await desktop.locator('#home').boundingBox();
-await desktop.mouse.move(1700, 440);
-await desktop.waitForTimeout(120);
-const pointerAfter = await atmosphere.evaluate((element) => getComputedStyle(element).getPropertyValue('--pointer-x').trim());
-check('cursor spotlight follows pointer', pointerBefore !== pointerAfter, `${pointerBefore} -> ${pointerAfter}; home=${JSON.stringify(homeRect)}`);
+check('Cambodia local time and circuit traces are present', await desktop.locator('#home time').count() === 1 && await desktop.locator('.circuit-wire').count() > 0);
 
 const profile = desktop.locator('#home .hero-art');
 const profileBox = await profile.boundingBox();
@@ -175,11 +164,11 @@ const profileAfter = await profile.boundingBox();
 const profileParentAfter = await profile.evaluate((element) => getComputedStyle(element).translate);
 check('hero profile parallax responds to cursor', Boolean(profileBefore && profileAfter && (Math.abs(profileAfter.x - profileBefore.x) > 0.5 || Math.abs(profileAfter.y - profileBefore.y) > 0.5 || profileParentBefore !== profileParentAfter)), `position ${JSON.stringify(profileBefore)} -> ${JSON.stringify(profileAfter)}; transform ${profileParentBefore} -> ${profileParentAfter}`);
 
-const canvas = desktop.locator('.interactive-background');
-const particleFrameBefore = await canvas.evaluate((element) => element.toDataURL());
-await desktop.waitForTimeout(150);
-const particleFrameAfter = await canvas.evaluate((element) => element.toDataURL());
-check('particle canvas animates', particleFrameBefore !== particleFrameAfter);
+const signal = desktop.locator('.circuit-signal').first();
+const signalPosition = () => signal.evaluate(el => getComputedStyle(el).offsetDistance);
+const signalBefore = await signalPosition();
+await desktop.waitForTimeout(200);
+check('signals travel along the circuit traces', await signalPosition() !== signalBefore);
 
 const mascot = desktop.locator('.hanging-mascot');
 check('hanging coffee mascot is visible', await mascot.isVisible());
@@ -262,7 +251,8 @@ const contactFormResult = await desktop.locator('#contact form').evaluate((form)
 check('contact form validates required fields and email format', ['name', 'email', 'message'].every((field) => contactFormResult.requiredFields.includes(field)) && contactFormResult.invalidEmailRejected && contactFormResult.validEmailAccepted, JSON.stringify(contactFormResult));
 
 const externalLinks = await desktop.locator('a[href^="http"]').evaluateAll((anchors) => [...new Set(anchors.map((anchor) => anchor.href))]);
-for (const url of externalLinks) {
+const localOnly = process.argv.includes('--local-only');
+for (const url of localOnly ? [] : externalLinks) {
   try {
     const response = await context.request.get(url, { timeout: 12000, maxRedirects: 4 });
     report.externalLinks.push({ url, status: response.status(), ok: response.ok() });
@@ -277,21 +267,18 @@ await reducedMotionPage.emulateMedia({ reducedMotion: 'reduce' });
 await reducedMotionPage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
 await reducedMotionPage.locator('h1').waitFor({ state: 'visible' });
 const reducedMotionResult = await reducedMotionPage.evaluate(async () => {
-  const canvas = document.querySelector('.interactive-background');
-  const frameOne = canvas.toDataURL();
-  await new Promise((resolve) => setTimeout(resolve, 220));
-  const frameTwo = canvas.toDataURL();
+  const signals = [...document.querySelectorAll('.circuit-signal')];
   return {
     preferenceDetected: matchMedia('(prefers-reduced-motion: reduce)').matches,
     scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
     mascotAnimationDuration: getComputedStyle(document.querySelector('.mascot-swing')).animationDuration,
-    particleCanvasStatic: frameOne === frameTwo
+    signalsStatic: signals.every(el => getComputedStyle(el).animationName === 'none')
   };
 });
 report.reducedMotion = reducedMotionResult;
-check('reduced motion disables smooth scrolling and background animation', reducedMotionResult.preferenceDetected && reducedMotionResult.scrollBehavior === 'auto' && reducedMotionResult.particleCanvasStatic, JSON.stringify(reducedMotionResult));
+check('reduced motion disables smooth scrolling and background animation', reducedMotionResult.preferenceDetected && reducedMotionResult.scrollBehavior === 'auto' && reducedMotionResult.signalsStatic, JSON.stringify(reducedMotionResult));
 
-try {
+if (!localOnly) try {
   const reference = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   await reference.goto('https://www.seavik.site/', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await reference.locator('h1').first().waitFor({ state: 'visible', timeout: 15000 });

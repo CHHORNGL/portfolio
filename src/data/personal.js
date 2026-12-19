@@ -14,6 +14,8 @@ export const personalInfo = {
   taglineBadge: "YEAR 4 IT • NORTON UNIVERSITY",
   availabilityBadge: "Open to Internships & Projects",
   heroHeading: "CHHORNG",
+  heroRole: "Software Developer",
+  heroIntro: "I build web and mobile apps, backend APIs, and database-driven systems. I’m a Year 4 IT student at Norton University in Phnom Penh, Cambodia.",
   heroSecondaryHeading: "Software Developer & Year 4 IT Student at Norton University.",
   heroDescription:
     "Passionate software engineering undergraduate based in Phnom Penh, Cambodia. Focused on building production-grade full-stack systems, cross-platform mobile apps with Flutter, secure asynchronous APIs, relational database architectures, and practical AI expert systems.",

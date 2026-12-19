@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const screenshotsDir = path.join(rootDir, 'screenshots');
+const screenshotsDir = process.env.PORTFOLIO_QA_DIR || path.join(rootDir, 'screenshots');
 const baseUrl = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/';
 const browser = await chromium.launch({ headless: true });
 const report = { baseUrl, checks: [], screenshots: [], errors: [], externalResourceFailures: [] };
@@ -43,7 +43,7 @@ for (const viewport of [
     const artBox = await art.boundingBox();
     await page.mouse.move(artBox.x + artBox.width * 0.8, artBox.y + artBox.height * 0.35);
     await page.waitForTimeout(180);
-    const parallax = await page.locator('.hero-art').evaluate((element) => getComputedStyle(element).translate);
+    const parallax = await page.locator('.hero-artwork').evaluate((element) => getComputedStyle(element).transform);
     check('hero illustration responds to pointer parallax', parallax !== 'none' && parallax !== '0px 0px', parallax);
     const card = page.locator('.project-card').first();
     await card.scrollIntoViewIfNeeded();
@@ -93,7 +93,7 @@ await reducedPage.goto(baseUrl, { waitUntil: 'networkidle' });
 const reduced = await reducedPage.evaluate(() => ({
   preference: matchMedia('(prefers-reduced-motion: reduce)').matches,
   mascotAnimation: getComputedStyle(document.querySelector('.mascot-swing')).animationDuration,
-  steamAnimation: getComputedStyle(document.querySelector('.coffee-steam')).animationDuration,
+  steamAnimation: getComputedStyle(document.querySelector('.steam-layer')).animationDuration,
   scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior
 }));
 check('reduced motion disables decorative animation and smooth scrolling', reduced.preference && reduced.mascotAnimation === '0s' && reduced.steamAnimation === '0s' && reduced.scrollBehavior === 'auto', JSON.stringify(reduced));

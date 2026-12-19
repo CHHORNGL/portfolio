@@ -1,4 +1,5 @@
-import React, { memo, useEffect, useState } from 'react';
+import React, { memo, useEffect, useLayoutEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import './App.css';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
@@ -10,8 +11,8 @@ import Education from './sections/Education';
 import CurrentlyExploring from './sections/CurrentlyExploring';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
-import InteractiveBackground from './components/InteractiveBackground';
 import { playUiTone } from './utils/uiSound';
+import { MotionPaused, reducedMotion, useMediaMatch } from './utils/motion';
 
 const PortfolioBody = memo(function PortfolioBody() {
   return (
@@ -28,7 +29,6 @@ const PortfolioBody = memo(function PortfolioBody() {
   );
 });
 
-const MemoizedBackground = memo(InteractiveBackground);
 const MemoizedFooter = memo(Footer);
 
 function getSavedPreference(key, expectedValue) {
@@ -39,7 +39,7 @@ function getSavedPreference(key, expectedValue) {
   }
 }
 
-export default function App() {
+function Portfolio({ motionPaused, systemReduced, onMotionToggle }) {
   const [isLightTheme, setIsLightTheme] = useState(() => getSavedPreference('portfolio-theme', 'light'));
   const [soundEnabled, setSoundEnabled] = useState(() => getSavedPreference('portfolio-sound', 'on'));
 
@@ -60,11 +60,14 @@ export default function App() {
     <div className="portfolio-shell min-h-screen selection:bg-sky-300/25 selection:text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black"
       >
         Skip to content
       </a>
       <Navbar
+        motionPaused={motionPaused}
+        systemReduced={systemReduced}
+        onMotionToggle={onMotionToggle}
         isLightTheme={isLightTheme}
         onThemeToggle={() => {
           setIsLightTheme((current) => !current);
@@ -83,9 +86,32 @@ export default function App() {
         }}
         onUiSound={playSound}
       />
-      <MemoizedBackground />
       <PortfolioBody />
       <div className="relative z-10"><MemoizedFooter /></div>
     </div>
+  );
+}
+
+export default function App() {
+  const systemReduced = useMediaMatch(reducedMotion);
+  const [paused, setPaused] = useState(() => getSavedPreference('portfolio-motion', 'paused'));
+  const reduce = systemReduced || paused;
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute('data-still', reduce);
+  }, [reduce]);
+  const toggleMotion = () => {
+    setPaused(!paused);
+    try {
+      window.localStorage.setItem('portfolio-motion', paused ? 'on' : 'paused');
+    } catch {
+      // Keep the preference for the current visit.
+    }
+  };
+  return (
+    <MotionPaused.Provider value={reduce}>
+      <MotionConfig reducedMotion={reduce ? 'always' : 'never'} skipAnimations={reduce}>
+        <Portfolio motionPaused={reduce} systemReduced={systemReduced} onMotionToggle={toggleMotion} />
+      </MotionConfig>
+    </MotionPaused.Provider>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { Github } from './BrandIcons';
@@ -12,6 +13,8 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
     const previousOverflow = document.body.style.overflow;
     const previouslyFocused = document.activeElement;
+    const appRoot = document.getElementById('root');
+    appRoot.inert = true;
     const focusFrame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     const handleKeyDown = (event) => {
@@ -46,6 +49,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
+      appRoot.inert = false;
       window.removeEventListener('keydown', handleKeyDown);
       if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
         previouslyFocused.focus();
@@ -53,7 +57,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && project && (
         <div
@@ -62,7 +66,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           aria-modal="true"
           aria-labelledby="project-dialog-title"
           tabIndex={-1}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-3 outline-none sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto p-3 outline-none sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -164,6 +168,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

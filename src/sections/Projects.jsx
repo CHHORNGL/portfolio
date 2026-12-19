@@ -1,7 +1,8 @@
 import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Layers, Server, Smartphone, Cpu, Coffee } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
+import PixelWorkshop from '../components/PixelWorkshop';
 import { projects } from '../data/projects';
 
 const ProjectModal = lazy(() => import('../components/ProjectModal'));
@@ -39,18 +40,13 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="mb-10 max-w-2xl sm:mb-12"
+          className="project-heading"
         >
-          <p className="eyebrow">Selected projects</p>
-          <h2 className="section-title">
-            Projects built to solve real problems.
-          </h2>
-          <p className="section-intro">
-            A selection of mobile, backend, AI, and web projects. Open a project for its context, contribution, and source link when available.
-          </p>
+          <h2 className="section-title">Selected projects<span className="title-dot" aria-hidden="true">.</span></h2>
+          <PixelWorkshop />
         </motion.div>
 
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        <div className="project-filters" role="group" aria-label="Filter projects by category">
           {categories.map(({ id, label, icon: Icon }) => {
             const isActive = activeCategory === id;
             return (
@@ -59,24 +55,19 @@ export default function Projects() {
                 type="button"
                 onClick={() => setActiveCategory(id)}
                 aria-pressed={isActive}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition ${
-                  isActive
-                    ? 'border-white bg-white text-zinc-950'
-                    : 'border-white/10 bg-white/[0.025] text-zinc-400 hover:border-white/25 hover:text-white'
-                }`}
+                className="project-filter"
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
               </button>
             );
           })}
-          <span className="ml-auto self-center text-sm text-zinc-500" aria-live="polite">
+          <span className="filter-count" aria-live="polite">
             {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
           </span>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
-          <AnimatePresence mode="popLayout">
+        <div className="folder-grid">
             {filteredProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
@@ -85,8 +76,7 @@ export default function Projects() {
                 onSelect={selectProject}
               />
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       {hasOpenedModal && (

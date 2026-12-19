@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
-const screenshotsDir = path.join(rootDir, 'screenshots');
+const screenshotsDir = process.env.PORTFOLIO_QA_DIR || path.join(rootDir, 'screenshots');
 const baseUrl = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/';
 const viewports = [
   { name: 'wide-desktop', width: 1920, height: 1080 },

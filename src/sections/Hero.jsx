@@ -1,12 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Clock3, Mail } from 'lucide-react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Clock3, Mail } from 'lucide-react';
 import { Github, Linkedin } from '../components/BrandIcons';
 import { personalInfo } from '../data/personal';
 import HangingMascot from '../components/HangingMascot';
-import heroIllustration from '../assets/hero-developer.webp';
-import responsiveHeroIllustration from '../assets/hero-developer-900.webp';
+import HeroArtwork from '../components/HeroArtwork';
+import InteractiveBackground from '../components/InteractiveBackground';
+import { MotionPaused, usePointerMotion, useSceneVisible } from '../utils/motion';
 
 export default function Hero() {
+  const scene = useRef(null);
+  const art = useRef(null);
+  const visible = useSceneVisible(scene);
+  const artVisible = useSceneVisible(art);
+  const reduce = useContext(MotionPaused);
+  const interactive = usePointerMotion();
   const [localTime, setLocalTime] = useState(() => new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   }).format(new Date()));
@@ -20,7 +27,7 @@ export default function Hero() {
   }, []);
 
   const updateParallax = (event) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+    if (!interactive || event.pointerType === 'touch') return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -34,7 +41,7 @@ export default function Hero() {
   };
 
   const moveMagneticButton = (event) => {
-    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!interactive || event.pointerType === 'touch') return;
     const bounds = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty('--magnetic-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.12}px`);
     event.currentTarget.style.setProperty('--magnetic-y', `${(event.clientY - bounds.top - bounds.height / 2) * 0.12}px`);
@@ -45,9 +52,11 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="hero-section relative isolate overflow-hidden">
-      <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+    <section ref={scene} id="home" className="hero-section relative isolate overflow-hidden" data-motion-paused={!visible}>
+      <InteractiveBackground />
+      <div className="site-container mascot-anchor">
+        <HangingMascot active={visible && !reduce} />
+      </div>
 
       <div className="site-container hero-layout">
         <div className="hero-copy">
@@ -61,15 +70,15 @@ export default function Hero() {
             {personalInfo.displayName}<span className="hero-title-dot" aria-hidden="true">.</span>
           </h1>
           <p className="hero-role">
-            Software Developer <span aria-hidden="true">/</span> <span>Year 4 IT student</span>
+            {personalInfo.heroRole}
           </p>
           <p className="hero-intro">
-            I build web and mobile applications, backend APIs, and database-driven systems while studying Information Technology at {personalInfo.university} in {personalInfo.locationDetails}.
+            {personalInfo.heroIntro}
           </p>
 
           <div className="hero-actions">
             <a className="button button-primary magnetic-button" href="#projects" onPointerMove={moveMagneticButton} onPointerLeave={resetMagneticButton}>
-              View projects <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              View projects <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
             <a className="button button-secondary magnetic-button" href="#contact" onPointerMove={moveMagneticButton} onPointerLeave={resetMagneticButton}>
               Get in touch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -96,24 +105,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-art-wrap" onPointerMove={updateParallax} onPointerLeave={resetParallax}>
+        <div ref={art} className="hero-art-wrap" data-motion-paused={!artVisible} onPointerMove={updateParallax} onPointerLeave={resetParallax}>
           <div className="hero-art-ring" aria-hidden="true" />
-          <HangingMascot />
-          <img
-            className="hero-art"
-            src={heroIllustration}
-            srcSet={`${responsiveHeroIllustration} 900w, ${heroIllustration} 1448w`}
-            sizes="(max-width: 420px) 76vw, (max-width: 767px) 300px, (max-width: 1199px) 45vw, 650px"
-            alt={`Original comic-style illustration of ${personalInfo.displayName} working at a laptop in an electric blue hoodie`}
-            width="1448"
-            height="1086"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <p className="hero-art-caption"><span>01</span> PHNOM PENH · CAMBODIA</p>
+          <HeroArtwork />
         </div>
       </div>
-      <div className="hero-scroll-cue" aria-hidden="true"><span /> Scroll to explore</div>
     </section>
   );
 }
