@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationControls, useMotionValue } from 'framer-motion';
 
+import Clawd from './Clawd';
+import { useSceneVisible } from '../utils/motion';
+import { segment } from '../utils/sceneClock';
+
 const swing = { type: 'spring', stiffness: 98, damping: 6.8, mass: 0.95 };
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
-export default function HangingMascot({ active }) {
+export default function HangingMascot({ active: enabled }) {
+  const rig = useRef(null);
+  const onscreen = useSceneVisible(rig);
+  const active = enabled && onscreen;
   const gesture = useRef(null);
   const suppressClick = useRef(false);
   const greetingTimer = useRef();
@@ -13,6 +20,14 @@ export default function HangingMascot({ active }) {
   const lift = useMotionValue(0);
   const pendulum = useAnimationControls();
   const bounce = useAnimationControls();
+
+  function pose(seconds) {
+    const t = seconds % 17;
+    const climb = segment(t, 3, 5) - segment(t, 8, 10);
+    rig.current.style.setProperty('--rope-length', (15 - 9 * climb).toFixed(1) + 'px');
+    if (gesture.current || (t >= 3 && t < 5) || (t >= 8 && t < 10)) return { action: 'climb' };
+    return { action: t >= 12 && t < 13.6 ? 'wave' : 'idle' };
+  }
 
   useEffect(() => {
     return () => {
@@ -76,31 +91,21 @@ export default function HangingMascot({ active }) {
 
   return (
     <motion.div
-      className="hanging-mascot"
+      className="hanging-mascot" data-motion-paused={!active}
       animate={pendulum}
       style={{ rotate: tilt }}
     >
-      <span className="mascot-string" aria-hidden="true" />
-      <motion.button type="button" className="mascot-touch" style={{ y: lift }} animate={bounce}
-        aria-label="Play with the coffee mascot" data-greeting={greeting}
-        onPointerEnter={nudge} onPointerDown={grab} onPointerMove={pull} onPointerUp={release}
-        onPointerCancel={release} onLostPointerCapture={release} onClick={greet}>
-        <span className="mascot-swing" aria-hidden="true">
-          <svg viewBox="0 0 32 32" shapeRendering="crispEdges" aria-hidden="true">
-            <path fill="#7c929b" d="M15 0h2v7h-2zM11 6h10v3H11z" />
-            <path fill="#122a30" d="M7 8h17v2h3v13h-3v4h-4v3h-4v-4h-3v4H9v-6H6V11h1z" />
-            <path fill="#5ce4cd" d="M9 8h13v2h3v5H7v-4h2zM8 21h15v4H8zM9 27h4v2H9zM19 27h4v2h-4z" />
-            <path fill="#e0fff1" d="M10 9h8v2h-8zM8 14h16v1H8z" />
-            <path fill="#285369" d="M8 15h16v6H8zM12 23h7v4h-7z" />
-            <g className="mascot-eyes" fill="#b6ffed"><path d={greeting ? 'M10 16h4v2h-4zM18 16h4v2h-4z' : 'M11 16h2v3h-2zM19 16h2v3h-2z'} /></g>
-            <path fill="#46b7a9" d="M5 16h3v6H5zM23 10h2v3h-2z" />
-            <g className="mascot-wave">
-              <path fill="#ffad79" d="M23 17h6v5h-2v2h-4zM29 18h2v3h-2z" />
-              <path fill="#553329" d="M24 17h4v1h-4z" />
-            </g>
-          </svg>
-        </span>
-      </motion.button>
+      <div ref={rig} className="rope-rig">
+        <motion.button type="button" className="mascot-touch" style={{ y: lift }} animate={bounce}
+          aria-label="Play with the hanging Clawd" data-greeting={greeting}
+          onPointerEnter={nudge} onPointerDown={grab} onPointerMove={pull} onPointerUp={release}
+          onPointerCancel={release} onLostPointerCapture={release} onClick={greet}>
+          <span className="mascot-swing" aria-hidden="true">
+            <span className="mascot-string" />
+            <Clawd variant="rope" pose={pose} greeting={greeting} />
+          </span>
+        </motion.button>
+      </div>
     </motion.div>
   );
 }

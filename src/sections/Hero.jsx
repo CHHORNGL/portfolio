@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Clock3, Mail } from 'lucide-react';
 import { Github, Linkedin } from '../components/BrandIcons';
 import { personalInfo } from '../data/personal';
 import HangingMascot from '../components/HangingMascot';
+import HeadingClawd from '../components/HeadingClawd';
 import HeroArtwork from '../components/HeroArtwork';
 import InteractiveBackground from '../components/InteractiveBackground';
 import { MotionPaused, usePointerMotion, useSceneVisible } from '../utils/motion';
@@ -10,6 +11,7 @@ import { MotionPaused, usePointerMotion, useSceneVisible } from '../utils/motion
 export default function Hero() {
   const scene = useRef(null);
   const art = useRef(null);
+  const title = useRef(null);
   const visible = useSceneVisible(scene);
   const artVisible = useSceneVisible(art);
   const reduce = useContext(MotionPaused);
@@ -66,9 +68,12 @@ export default function Hero() {
           </div>
 
           <p className="eyebrow hero-name">{personalInfo.fullName}</p>
-          <h1 className="hero-title">
-            {personalInfo.displayName}<span className="hero-title-dot" aria-hidden="true">.</span>
-          </h1>
+          <div className="hero-title-stage">
+            <h1 ref={title} className="hero-title">
+              {personalInfo.displayName}<span className="hero-title-dot" aria-hidden="true">.</span>
+            </h1>
+            <HeadingClawd title={title} />
+          </div>
           <p className="hero-role">
             {personalInfo.heroRole}
           </p>

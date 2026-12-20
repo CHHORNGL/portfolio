@@ -14,7 +14,7 @@ const results = [];
 await fs.mkdir(output, { recursive: true });
 
 async function dragMascot(page, touch, cancel = false) {
-  const button = page.getByRole('button', { name: 'Play with the coffee mascot' });
+  const button = page.getByRole('button', { name: 'Play with the hanging Clawd' });
   await button.scrollIntoViewIfNeeded();
   const box = await button.boundingBox();
   const x = Math.round(box.x + box.width / 2);
@@ -47,6 +47,17 @@ async function dragMascot(page, touch, cancel = false) {
   assert.equal(await button.getAttribute('data-greeting'), 'false');
 }
 
+async function observeActions(locator, key, duration) {
+  return locator.evaluate((el, { key, duration }) => new Promise(resolve => {
+    const actions = new Set();
+    const sample = () => el.dataset[key]?.split('/').forEach(action => actions.add(action));
+    const observer = new MutationObserver(sample);
+    observer.observe(el, { attributes: true, attributeFilter: ['data-' + key] });
+    sample();
+    setTimeout(() => { observer.disconnect(); resolve([...actions]); }, duration);
+  }), { key, duration });
+}
+
 async function checkDevice(name, width, height) {
   const touch = name !== 'desktop';
   const videoEnabled = record && name !== 'tablet';
@@ -75,6 +86,37 @@ async function checkDevice(name, width, height) {
     elements.map(el => parseFloat(getComputedStyle(el).animationDelay)));
   assert.ok(stagger.every((n, i) => !i || n > stagger[i - 1]));
   await page.screenshot({ path: path.join(output, `dark-${name}.png`) });
+  const headingPet = page.getByRole('button', { name: 'Wave to the heading Clawd' });
+  const headingSprite = headingPet.locator('canvas');
+  const side = page.getByRole('link', { name: 'Open the project workshop' });
+  assert.equal(await side.getAttribute('href'), '#projects');
+  assert.equal(await page.locator('h1').innerText(), 'CHHORNG.');
+  if (videoEnabled) {
+    const [perches, sideActions, ropeActions] = await Promise.all([
+      observeActions(headingSprite, 'action', 29000),
+      observeActions(side.locator('canvas'), 'action', 29000),
+      observeActions(page.locator('.mascot-touch canvas'), 'action', 29000)
+    ]);
+    for (const action of ['walk', 'jump', 'sleep', 'sit']) assert.ok(perches.includes(action), action);
+    for (const action of ['wave', 'climb', 'jump']) assert.ok(sideActions.includes(action), action);
+    assert.ok(ropeActions.includes('climb') && ropeActions.includes('wave'));
+  }
+  await headingPet.press('Enter');
+  await page.waitForFunction(() => document.querySelector('.heading-clawd canvas').dataset.action === 'wave');
+  await page.getByRole('button', { name: 'Pause animations' }).click();
+  await page.waitForTimeout(150);
+  const resting = await headingSprite.evaluate(el => el.toDataURL());
+  const plane = page.locator('.paper-plane');
+  const distance = await plane.evaluate(el => getComputedStyle(el).offsetDistance);
+  await page.waitForTimeout(300);
+  assert.equal(await headingSprite.evaluate(el => el.toDataURL()), resting);
+  assert.equal(await plane.evaluate(el => getComputedStyle(el).offsetDistance), distance);
+  await page.getByRole('button', { name: 'Resume animations' }).click();
+  if (!touch) {
+    await page.locator('.hero-art-wrap').hover({ position: { x: 30, y: 35 } });
+    await page.waitForTimeout(220);
+    assert.notEqual(await page.locator('.hero-artwork').evaluate(el => getComputedStyle(el).transform), 'none');
+  }
   const mascot = page.locator('.mascot-touch');
   await dragMascot(page, touch);
   if (touch) {
@@ -95,7 +137,9 @@ async function checkDevice(name, width, height) {
   await page.waitForTimeout(900);
   await page.screenshot({ path: path.join(output, `light-${name}.png`) });
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.getByRole('link', { name: 'View projects' }).click();
+  assert.equal(await page.getByRole('link', { name: 'View projects' }).getAttribute('href'), '#projects');
+  await side.click();
+  await page.waitForURL('**/#projects');
   await page.waitForTimeout(850);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: path.join(output, `projects-${name}.png`) });
@@ -107,9 +151,14 @@ async function checkDevice(name, width, height) {
   const firstFrame = await frame();
   await page.waitForTimeout(350);
   assert.notEqual(await frame(), firstFrame);
+  if (videoEnabled) {
+    const actions = await observeActions(world, 'actions', 26500);
+    for (const action of ['type', 'run', 'walk', 'carry', 'hunt', 'climb', 'build', 'repair', 'sleep', 'cheer']) {
+      assert.ok(actions.includes(action), 'Workshop action: ' + action);
+    }
+  }
   if (name === 'desktop') {
     await world.screenshot({ path: path.join(output, 'workshop.png') });
-    if (record) await page.waitForTimeout(24_000);
     const card = page.locator('.project-card').first();
     await card.hover({ position: { x: 28, y: 55 } });
     assert.ok(await card.evaluate(el => !!el.style.getPropertyValue('--spotlight-x')));

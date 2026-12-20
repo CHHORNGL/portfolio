@@ -43,28 +43,31 @@ export default function Projects() {
           className="project-heading"
         >
           <h2 className="section-title">Selected projects<span className="title-dot" aria-hidden="true">.</span></h2>
-          <PixelWorkshop />
         </motion.div>
 
-        <div className="project-filters" role="group" aria-label="Filter projects by category">
-          {categories.map(({ id, label, icon: Icon }) => {
-            const isActive = activeCategory === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveCategory(id)}
-                aria-pressed={isActive}
-                className="project-filter"
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                {label}
-              </button>
-            );
-          })}
-          <span className="filter-count" aria-live="polite">
-            {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
-          </span>
+        <div className="project-workbench">
+          <div className="project-filters" role="group" aria-label="Filter projects by category">
+            {categories.map(({ id, label, icon: Icon }) => {
+              const isActive = activeCategory === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveCategory(id)}
+                  aria-pressed={isActive}
+                  className="project-filter"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {label}
+                </button>
+              );
+            })}
+            <span className="filter-count" aria-live="polite">
+              {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+            </span>
+          </div>
+
+          <PixelWorkshop />
         </div>
 
         <div className="folder-grid">

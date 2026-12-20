@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Code2, FolderKanban, GraduationCap, House, Menu, Moon, Pause, Play, Sun, UserRound, Volume2, VolumeX, X } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 import { MotionPaused } from '../utils/motion';
+import WorkshopLink from './WorkshopLink';
 
 const navLinks = [
   { name: 'Home', href: '#home', icon: House },
@@ -107,21 +108,23 @@ export default function Navbar({ isLightTheme, onThemeToggle, soundEnabled, onSo
             <span>{personalInfo.displayName}</span>
           </a>
 
-          <div className="header-desktop-meta">
-            <a href="#contact" className="header-contact">Contact <ArrowUpRight aria-hidden="true" /></a>
+          <div className="header-actions">
+            <WorkshopLink onNavigate={closeMenu} />
+            <div className="header-desktop-meta">
+              <a href="#contact" className="header-contact">Contact <ArrowUpRight aria-hidden="true" /></a>
+            </div>
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="mobile-menu-toggle"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+            >
+              {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
           </div>
-
-          <button
-            ref={menuButton}
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            className="mobile-menu-toggle"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-          >
-            {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
         </div>
 
         <nav className="desktop-nav-dock" aria-label="Primary navigation">
