@@ -16,14 +16,13 @@ export default function Hero() {
   const artVisible = useSceneVisible(art);
   const reduce = useContext(MotionPaused);
   const interactive = usePointerMotion();
-  const [localTime, setLocalTime] = useState(() => new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  }).format(new Date()));
+  const [localTime, setLocalTime] = useState('');
 
   useEffect(() => {
     const updateTime = () => setLocalTime(new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     }).format(new Date()));
+    updateTime();
     const interval = window.setInterval(updateTime, 30_000);
     return () => window.clearInterval(interval);
   }, []);
@@ -105,7 +104,7 @@ export default function Hero() {
             <span className="hero-meta-divider" aria-hidden="true" />
             <span className="hero-time" aria-label={`Phnom Penh local time ${localTime}`}>
               <Clock3 className="h-4 w-4" aria-hidden="true" />
-              <time dateTime={localTime}>{localTime}</time><span>ICT · Phnom Penh</span>
+              <time dateTime={localTime || undefined}>{localTime || '––:––'}</time><span>ICT · Phnom Penh</span>
             </span>
           </div>
         </div>

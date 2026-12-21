@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { BookOpen, GraduationCap, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 
@@ -9,26 +8,14 @@ export default function Education() {
   return (
     <section id="education" className="content-section education-section">
       <div className="site-container">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-10 max-w-2xl sm:mb-12"
-        >
+        <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="eyebrow">Education</p>
           <h2 className="section-title">
             Foundations in technology.
           </h2>
-        </motion.div>
+        </div>
 
-        <motion.article
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="education-record rounded-[1.5rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-8"
-        >
+        <article className="education-record rounded-[1.5rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-200">
@@ -59,7 +46,7 @@ export default function Education() {
               ))}
             </ul>
           </div>
-        </motion.article>
+        </article>
       </div>
     </section>
   );

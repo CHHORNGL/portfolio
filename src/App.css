@@ -50,6 +50,7 @@ html { scroll-padding-top: 82px; scrollbar-color: var(--text-muted) var(--page);
   font: 700 24px/.9 var(--display); letter-spacing: -.1em; padding-right: 2px;
 }
 .brand-mark::after { content: ''; position: absolute; width: 7px; height: 2px; right: 6px; top: 15px; background: currentColor; }
+.brand-mark::before { content: 'C' / ''; }
 .header-contact, .button, .folder-actions button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 650;
@@ -169,7 +170,7 @@ html { scroll-padding-top: 82px; scrollbar-color: var(--text-muted) var(--page);
 .hero-title { margin: 4px 0 0 -.045em; font: 700 clamp(68px, 7.7vw, 106px)/.99 var(--display); letter-spacing: -.082em; }
 .hero-title-dot, .title-dot { color: var(--accent); }
 .hero-role { margin-top: 7px; font: 550 clamp(23px, 2.4vw, 32px)/1.18 var(--display); letter-spacing: -.045em; }
-.hero-intro { max-width: 52ch; margin-top: 16px; color: var(--text-soft); font-size: 15px; line-height: 1.65; text-wrap: pretty; }
+.hero-intro { max-width: 52ch; margin-top: 16px; color: var(--text-soft); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; text-wrap: pretty; }
 .hero-actions, .hero-meta, .hero-socials, .hero-time { display: flex; align-items: center; }
 .hero-actions { flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .button { min-height: 45px; padding-inline: 17px; }
@@ -311,12 +312,12 @@ html { scroll-padding-top: 82px; scrollbar-color: var(--text-muted) var(--page);
   content: ''; position: absolute; height: 9px; bottom: 100%; left: -1px; right: -1px;
   background: color-mix(in srgb,var(--tint) 50%,var(--surface)); clip-path: polygon(0 65%,57% 65%,60% 0,100% 0,100% 100%,0 100%);
 }
-.folder-pocket h3 { font: 600 clamp(19px,2vw,26px)/1.15 var(--display); letter-spacing: -.045em; }
-.folder-subtitle { margin-top: 5px; color: var(--text-soft); font-size: 13px; }
-.folder-tech { display: flex; flex-wrap: wrap; gap: 5px; margin: 13px 0 17px; }
-.folder-tech span { padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--text-soft); font: 10px/1.4 var(--mono); }
+.folder-pocket h3 { font: 600 clamp(21px,2vw,27px)/1.15 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.folder-subtitle { max-width: 58ch; margin-top: 8px; color: var(--text-soft); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+.folder-tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 20px; }
+.folder-tech span { padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--text-soft); font: 11px/1.4 var(--mono); }
 .folder-actions { display: flex; align-items: center; gap: 15px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
-.folder-actions a, .folder-actions button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-size: 12px; }
+.folder-actions a, .folder-actions button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; }
 .folder-actions a { color: var(--text-soft); }
 .folder-actions button { margin-left: auto; padding: 0 10px; color: var(--text); background: var(--surface-raised); }
 .folder-actions :is(a,button):hover { color: var(--accent); }

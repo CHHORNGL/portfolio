@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Phone, Send } from 'lucide-react';
 import { Facebook, Github, Linkedin } from '../components/BrandIcons';
 import { personalInfo } from '../data/personal';
@@ -43,13 +42,7 @@ export default function Contact() {
   return (
     <section id="contact" className="content-section contact-section">
       <div className="site-container">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mb-10 max-w-2xl sm:mb-12"
-        >
+        <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="eyebrow">Contact</p>
           <h2 className="section-title">
             Let’s start a conversation.
@@ -57,14 +50,10 @@ export default function Contact() {
           <p className="section-intro">
             {contact.description}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-5 lg:gap-6">
-          <motion.aside
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+          <aside
             aria-label="Contact links"
             className="min-w-0 rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-2"
           >
@@ -97,15 +86,9 @@ export default function Contact() {
             <p className="mt-5 text-sm leading-6 text-zinc-500">
               Based in {personalInfo.locationDetails}.
             </p>
-          </motion.aside>
+          </aside>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.05 }}
-            className="min-w-0 rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-3"
-          >
+          <div className="min-w-0 rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 sm:p-7 lg:col-span-3">
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-white">Prepare an email draft</h3>
               <p className="mt-1 text-sm leading-6 text-zinc-500">
@@ -192,7 +175,7 @@ export default function Contact() {
                 Prepare email draft
               </button>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

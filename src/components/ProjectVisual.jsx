@@ -68,10 +68,10 @@ const drawings = { mobile: Shoe, backend: Servers, ai: Sprout, web: Register };
 export default function ProjectVisual({ project }) {
   const Drawing = drawings[project.categoryTag];
   return (
-    <div className="folder-visual" aria-hidden="true">
-      <span className="folder-tab"><Folder size={13} />{project.category}</span>
+    <div className="folder-visual">
+      <span className="folder-tab"><Folder size={13} aria-hidden="true" />{project.category}</span>
       <div className="folder-back" />
-      <div className="folder-sheet">
+      <div className="folder-sheet" aria-hidden="true">
         <span className="print-index">{project.number}</span>
         <svg viewBox="0 0 280 155" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
           <Drawing />

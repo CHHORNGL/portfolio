@@ -5,7 +5,7 @@ import { Github } from './BrandIcons';
 import ProjectVisual from './ProjectVisual';
 import { usePointerMotion } from '../utils/motion';
 
-function ProjectCard({ project, index, onSelect }) {
+function ProjectCard({ project, onSelect }) {
   const interactive = usePointerMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -31,25 +31,18 @@ function ProjectCard({ project, index, onSelect }) {
       onPointerMove={interactive ? updateSpotlight : undefined}
       onPointerLeave={resetTilt}
       style={interactive ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-48px' }}
-      transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
       className={`project-card folder-${project.categoryTag}`}
     >
       <ProjectVisual project={project} />
 
       <div className="folder-pocket">
         <h3>{project.title}</h3>
-        <p className="folder-subtitle">{project.subtitle}</p>
+        <p className="folder-subtitle">{project.summary}</p>
 
         <div className="folder-tech" aria-label="Technologies">
-          {project.technologies.slice(0, 4).map((technology) => (
+          {project.technologies.map((technology) => (
             <span key={technology}>{technology}</span>
           ))}
-          {project.technologies.length > 4 && (
-            <span>+{project.technologies.length - 4}</span>
-          )}
         </div>
 
         <div className="folder-actions">

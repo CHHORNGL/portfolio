@@ -4,6 +4,7 @@ export const projects = [
     number: "01",
     title: "Shoes Shopping App",
     subtitle: "Mobile E-Commerce Experience",
+    summary: "A cross-platform storefront with a filterable catalog, saved favorites, and a cart that updates as you shop.",
     technologies: ["Flutter", "Dart", "State Management", "REST API"],
     categoryTag: "mobile",
     description:
@@ -34,6 +35,7 @@ export const projects = [
     number: "02",
     title: "Management Information System (MIS)",
     subtitle: "Enterprise Workflow & Role-Based Access Control",
+    summary: "A FastAPI backend that gives departments role-based access to inventory records and logs transactions in Oracle.",
     technologies: ["Python", "FastAPI", "Oracle Database", "Docker", "JWT / RBAC"],
     categoryTag: "backend",
     description:
@@ -64,6 +66,7 @@ export const projects = [
     number: "03",
     title: "Integrated Agricultural Expert System",
     subtitle: "Rule-Based Agricultural Advisory & Decision Support",
+    summary: "A diagnostic tool that uses crop symptoms and soil conditions to explain its recommendations to Cambodian farmers.",
     technologies: ["Python", "AI / Expert System", "Rule Engine", "Web Interface"],
     categoryTag: "ai",
     description:
@@ -94,6 +97,7 @@ export const projects = [
     number: "04",
     title: "Coffee Shop Management System",
     subtitle: "Point of Sale & Inventory Platform",
+    summary: "A point-of-sale system that connects checkout, receipts, stock levels, and sales reports for cashiers and managers.",
     technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "POS System"],
     categoryTag: "web",
     description:

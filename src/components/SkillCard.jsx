@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   Atom,
   Binary,
@@ -49,17 +48,11 @@ const categoryIcons = {
   tools: GitBranch
 };
 
-export default function SkillCard({ category, index }) {
+export default function SkillCard({ category }) {
   const CategoryIcon = categoryIcons[category.id] || Cpu;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-36px' }}
-      transition={{ duration: 0.4, delay: (index % 3) * 0.05 }}
-      className="rounded-2xl border border-white/[0.08] bg-[#101216] p-5 transition-colors hover:border-white/[0.16] sm:p-6"
-    >
+    <article className="rounded-2xl border border-white/[0.08] bg-[#101216] p-5 transition-colors hover:border-white/[0.16] sm:p-6">
       <div className="flex items-start gap-3.5">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200">
           <CategoryIcon className="h-5 w-5" aria-hidden="true" />
@@ -84,6 +77,6 @@ export default function SkillCard({ category, index }) {
           );
         })}
       </ul>
-    </motion.article>
+    </article>
   );
 }

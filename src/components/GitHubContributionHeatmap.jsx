@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Github } from './BrandIcons';
+import { useHydrated } from '../utils/useHydrated';
 
 // Locally retained dated records are shown only as a partial fallback.
 const KNOWN_CONTRIBUTIONS = {
@@ -103,15 +103,17 @@ function getFallbackDays() {
 
 export default function GitHubContributionHeatmap() {
   const sectionRef = useRef(null);
+  const hydrated = useHydrated();
   const [initialCache] = useState(readCachedContributions);
-  const [contributionsData, setContributionsData] = useState(initialCache.days);
-  const [dataStatus, setDataStatus] = useState(initialCache.status);
+  const [data, setContributionsData] = useState(initialCache.days);
+  const [status, setDataStatus] = useState(initialCache.status);
+  const contributionsData = hydrated ? data : null;
+  const dataStatus = hydrated ? status : 'loading';
   const [hoveredDay, setHoveredDay] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    const cachedDays = initialCache.days;
-    const cachedAt = initialCache.savedAt;
+    const { days: cachedDays, savedAt: cachedAt } = initialCache;
 
     if (cachedDays && Date.now() - cachedAt < CACHE_MAX_AGE) return () => controller.abort();
 
@@ -187,13 +189,7 @@ export default function GitHubContributionHeatmap() {
   return (
     <section ref={sectionRef} className="content-section github-section">
       <div className="site-container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 shadow-xl sm:p-8"
-        >
+        <div className="relative rounded-[1.75rem] border border-white/[0.08] bg-[#101216] p-5 shadow-xl sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/[0.06] gap-4 mb-6">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-white shrink-0">
@@ -287,7 +283,7 @@ export default function GitHubContributionHeatmap() {
               <span className="text-[10px] text-zinc-500">More</span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

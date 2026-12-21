@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useLayoutEffect, useState } from 'react';
+import React, { memo, Suspense, useLayoutEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import './App.css';
 import Navbar from './components/Navbar';
@@ -13,18 +13,23 @@ import Contact from './sections/Contact';
 import Footer from './components/Footer';
 import { playUiTone } from './utils/uiSound';
 import { MotionPaused, reducedMotion, useMediaMatch } from './utils/motion';
+import { useHydrated } from './utils/useHydrated';
 
 const PortfolioBody = memo(function PortfolioBody() {
   return (
     <main id="main-content" className="app-content relative z-10">
       <Hero />
-      <Projects />
-      <About />
-      <Skills />
-      <GitHubContributionHeatmap />
-      <Education />
-      <CurrentlyExploring />
-      <Contact />
+      <Suspense fallback={null}><Projects /></Suspense>
+      <Suspense fallback={null}>
+        <About />
+        <Skills />
+        <GitHubContributionHeatmap />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Education />
+        <CurrentlyExploring />
+        <Contact />
+      </Suspense>
     </main>
   );
 });
@@ -39,17 +44,13 @@ function getSavedPreference(key, expectedValue) {
   }
 }
 
-function Portfolio({ motionPaused, systemReduced, onMotionToggle }) {
-  const [isLightTheme, setIsLightTheme] = useState(() => getSavedPreference('portfolio-theme', 'light'));
-  const [soundEnabled, setSoundEnabled] = useState(() => getSavedPreference('portfolio-sound', 'on'));
-
-  useEffect(() => {
+function Portfolio({ hydrated, motionPaused, systemReduced, onMotionToggle }) {
+  const [light, setIsLightTheme] = useState(() => getSavedPreference('portfolio-theme', 'light'));
+  const [sound, setSoundEnabled] = useState(() => getSavedPreference('portfolio-sound', 'on'));
+  const isLightTheme = hydrated && light;
+  const soundEnabled = hydrated && sound;
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('light-theme', isLightTheme);
-    try {
-      window.localStorage.setItem('portfolio-theme', isLightTheme ? 'light' : 'dark');
-    } catch {
-      // The theme remains usable when browser storage is unavailable.
-    }
   }, [isLightTheme]);
 
   const playSound = () => {
@@ -70,7 +71,12 @@ function Portfolio({ motionPaused, systemReduced, onMotionToggle }) {
         onMotionToggle={onMotionToggle}
         isLightTheme={isLightTheme}
         onThemeToggle={() => {
-          setIsLightTheme((current) => !current);
+          setIsLightTheme(!isLightTheme);
+          try {
+            window.localStorage.setItem('portfolio-theme', isLightTheme ? 'dark' : 'light');
+          } catch {
+            // Theme switching also works when browser storage is unavailable.
+          }
           playSound();
         }}
         soundEnabled={soundEnabled}
@@ -94,8 +100,9 @@ function Portfolio({ motionPaused, systemReduced, onMotionToggle }) {
 
 export default function App() {
   const systemReduced = useMediaMatch(reducedMotion);
+  const hydrated = useHydrated();
   const [paused, setPaused] = useState(() => getSavedPreference('portfolio-motion', 'paused'));
-  const reduce = systemReduced || paused;
+  const reduce = systemReduced || (hydrated && paused);
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-still', reduce);
   }, [reduce]);
@@ -110,7 +117,7 @@ export default function App() {
   return (
     <MotionPaused.Provider value={reduce}>
       <MotionConfig reducedMotion={reduce ? 'always' : 'never'} skipAnimations={reduce}>
-        <Portfolio motionPaused={reduce} systemReduced={systemReduced} onMotionToggle={toggleMotion} />
+        <Portfolio hydrated={hydrated} motionPaused={reduce} systemReduced={systemReduced} onMotionToggle={toggleMotion} />
       </MotionConfig>
     </MotionPaused.Provider>
   );

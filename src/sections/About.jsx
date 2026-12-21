@@ -1,21 +1,17 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { personalInfo } from '../data/personal';
 import profileImg from '../assets/profile.webp';
+import compactProfile from '../assets/profile-480.webp';
 
 export default function About() {
   return (
     <section id="about" className="content-section about-section">
       <div className="site-container about-layout">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="about-photo-wrap"
-        >
+        <div className="about-photo-wrap">
           <img
             src={profileImg}
+            srcSet={`${compactProfile} 480w, ${profileImg} 1024w`}
+            sizes="(max-width: 700px) min(75vw, 320px), (max-width: 1200px) 34vw, 372px"
             alt={`Professional portrait of ${personalInfo.fullName}`}
             width="1024"
             height="1536"
@@ -24,15 +20,9 @@ export default function About() {
             className="about-photo"
           />
           <span className="about-photo-caption">{personalInfo.locationDetails} · {personalInfo.academicYear}</span>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.05 }}
-          className="about-copy"
-        >
+        <div className="about-copy">
           <p className="eyebrow">A little about me</p>
           <h2 className="section-title">Learning by building.</h2>
           <div className="about-prose">
@@ -42,7 +32,7 @@ export default function About() {
             <div><span>Currently</span><strong>{personalInfo.academicYear} · {personalInfo.university}</strong></div>
             <div><span>Based in</span><strong>{personalInfo.locationDetails}</strong></div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

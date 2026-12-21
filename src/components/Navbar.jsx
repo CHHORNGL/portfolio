@@ -104,7 +104,7 @@ export default function Navbar({ isLightTheme, onThemeToggle, soundEnabled, onSo
       <header className={`site-header${isScrolled || mobileMenuOpen ? ' is-scrolled' : ''}`}>
         <div className="site-container header-inner">
           <a href="#home" onClick={closeMenu} className="brand-lockup" aria-label="CHHORNG, home">
-            <span className="brand-mark" aria-hidden="true">C</span>
+            <span className="brand-mark" aria-hidden="true" />
             <span>{personalInfo.displayName}</span>
           </a>
 

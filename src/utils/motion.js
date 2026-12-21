@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 
-export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-export const pointerMotion = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+export const reducedMotion = globalThis.window?.matchMedia('(prefers-reduced-motion: reduce)');
+export const pointerMotion = globalThis.window?.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 export const MotionPaused = createContext(false);
 
 export function usePointerMotion() {
@@ -15,7 +15,7 @@ export function useMediaMatch(media) {
     media.addEventListener('change', notify);
     return () => media.removeEventListener('change', notify);
   }, [media]);
-  return useSyncExternalStore(subscribe, () => media.matches);
+  return useSyncExternalStore(subscribe, () => media.matches, () => false);
 }
 
 export function useSceneVisible(ref) {

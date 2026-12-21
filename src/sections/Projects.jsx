@@ -1,5 +1,4 @@
 import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Layers, Server, Smartphone, Cpu, Coffee } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
 import PixelWorkshop from '../components/PixelWorkshop';
@@ -35,15 +34,9 @@ export default function Projects() {
   return (
     <section id="projects" className="content-section projects-section">
       <div className="site-container">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="project-heading"
-        >
+        <div className="project-heading">
           <h2 className="section-title">Selected projects<span className="title-dot" aria-hidden="true">.</span></h2>
-        </motion.div>
+        </div>
 
         <div className="project-workbench">
           <div className="project-filters" role="group" aria-label="Filter projects by category">
@@ -71,11 +64,10 @@ export default function Projects() {
         </div>
 
         <div className="folder-grid">
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
-                index={index}
                 onSelect={selectProject}
               />
             ))}

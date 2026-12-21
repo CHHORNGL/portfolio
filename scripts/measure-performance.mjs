@@ -53,7 +53,10 @@ for (const viewport of [
     window.__cls = 0;
     if ('PerformanceObserver' in window) {
       new PerformanceObserver((entries) => {
-        for (const entry of entries.getEntries()) window.__lcp = entry.startTime;
+        for (const entry of entries.getEntries()) {
+          window.__lcp = entry.startTime;
+          window.__lcpElement = entry.element?.tagName;
+        }
       }).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(entries => {
         for (const entry of entries.getEntries()) if (!entry.hadRecentInput) window.__cls += entry.value;
@@ -72,7 +75,7 @@ for (const viewport of [
       domContentLoadedMs: Math.round(navigation.domContentLoadedEventEnd),
       loadEventMs: Math.round(navigation.loadEventEnd),
       firstContentfulPaintMs: Math.round(paint.find((entry) => entry.name === 'first-contentful-paint')?.startTime || 0),
-      lcpMs: Math.round(window.__lcp || 0),
+      timeToFirstByteMs: Math.round(navigation.responseStart),
       localTransferBytes: resources.reduce((sum, entry) => sum + entry.transferSize, 0),
       localDecodedBytes: resources.reduce((sum, entry) => sum + entry.decodedBodySize, 0),
       resources: resources.map((entry) => ({ url: new URL(entry.name).pathname, transferBytes: entry.transferSize, decodedBytes: entry.decodedBodySize, durationMs: Math.round(entry.duration) })),
@@ -81,12 +84,16 @@ for (const viewport of [
     };
   });
   const heroFrames = await sampleFrames(page);
+  const largestPaint = await page.evaluate(() => ({
+    lcpMs: Math.round(window.__lcp),
+    lcpElement: window.__lcpElement
+  }));
   await page.locator('.pixel-workshop').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(400);
   const workshopFrames = await sampleFrames(page);
   const layoutShift = await page.evaluate(() => window.__cls);
   results.push({
-    viewport: viewport.name, url: baseUrl, ...metrics, failedRequests,
+    viewport: viewport.name, url: baseUrl, ...metrics, ...largestPaint, failedRequests,
     cpuThrottle: mobile ? 4 : 1, deviceScaleFactor: mobile ? 2.75 : 1,
     heroFrames, workshopFrames, layoutShift
   });
